@@ -1,0 +1,51 @@
+{
+  "nav": {
+    "services": "Services",
+    "method": "Method",
+    "work": "Work",
+    "why": "Why TACT",
+    "allServices": "All services",
+    "cta": "Book a diagnostic",
+    "switch": "ع"
+  },
+  "hero": {
+    "eyebrow": "Consulting and execution · Cairo and the Gulf",
+    "title": "We build your growth system: management, marketing and automation, with numbers you can follow.",
+    "lead": "We start with a clear diagnosis, then build what your company actually needs — a management system, a marketing plan, an automation stack, or content — and leave you with something that runs without us.",
+    "primary": "Book a 45-minute diagnostic",
+    "secondary": "See services",
+    "note": "Not a slide deck: every engagement has a written deliverable, a metric, and a review date."
+  },
+  "proof": {
+    "label": "Currently building",
+    "status": "in progress"
+  },
+  "services": {
+    "kicker": "Services",
+    "title": "Services, on demand",
+    "lead": "You do not have to buy everything. Take the part you need, by project or by monthly retainer."
+  },
+  "method": {
+    "kicker": "Method",
+    "title": "Four steps, one clear engagement",
+    "lead": "Every step has a written output and your approval before the next one."
+  },
+  "work": {
+    "kicker": "Work",
+    "title": "Our work, stated plainly",
+    "lead": "Each project is labelled as it really is. No invented numbers, no fabricated testimonials."
+  },
+  "why": {
+    "kicker": "Why TACT",
+    "title": "Why TACT rather than another agency?"
+  },
+  "cta": {
+    "title": "Start with a diagnostic. 45 minutes, written output.",
+    "lead": "Send us your current problem and we reply with a time and the diagnostic scope before any financial commitment.",
+    "button": "Request a diagnostic"
+  },
+  "footer": {
+    "tagline": "Operational growth partner for small and mid-sized companies in Egypt and the Gulf.",
+    "rights": "© 2026 TACT. All rights reserved."
+  }
+}
