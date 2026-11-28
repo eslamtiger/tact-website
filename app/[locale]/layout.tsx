@@ -1,15 +1,23 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import { routing, type Locale } from '@/lib/routing';
+import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
+import '@fontsource/ibm-plex-sans-arabic/arabic-700.css';
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
 import '../globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'TACT — شريك النمو التشغيلي', template: '%s | TACT' },
-  description:
-    'TACT شريك نمو تشغيلي: إدارة وبحث وتسويق وأتمتة وفيديو، تُطلب حسب الحاجة، مع تنفيذ وقياس.'
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  title: { default: 'TACT', template: '%s | TACT' }
 };
+
+export const viewport: Viewport = { themeColor: '#F7F4EC' };
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -24,6 +32,7 @@ export default async function LocaleLayout({
 }) {
   const { locale } = await params;
   if (!routing.locales.includes(locale as Locale)) notFound();
+  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (

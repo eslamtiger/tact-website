@@ -1,0 +1,44 @@
+/* TACT tokens — v3. See docs/DESIGN_DIRECTION_v3.md */
+:root{
+  /* colour: every value has a job */
+  --ink:#0B1113;        /* primary text, dark band */
+  --text-2:#3A3832;     /* body copy (10.7:1 on paper) */
+  --muted:#5E584E;      /* secondary text (6.4:1 paper, 5.9:1 paper-2) */
+  --paper:#F7F4EC;      /* page */
+  --paper-2:#EFEADF;    /* alternating bands */
+  --surface:#FFFFFF;    /* cards, form */
+  --line:#DCD5C7;       /* borders */
+  --line-2:#C9C0AE;     /* input borders, stronger dividers */
+  --copper:#A65530;     /* ACTION: primary button, "go" links (white on it 5.3:1) */
+  --copper-dk:#8E4626;
+  --copper-soft:#F3E4DA;
+  --teal:#1D5B54;       /* ORIENTATION: kickers, stage numbers, highlighted words (7.1:1) */
+  --teal-soft:#E3EEEB;
+  --on-dark:#F7F4EC;
+  --on-dark-2:#B9C2BE;  /* 10.4:1 on ink */
+  --wa:#167A40;         /* WhatsApp, only when a real number exists (white 5.4:1) */
+  --focus:#1D5B54;
+
+  /* type */
+  --font-ar:"IBM Plex Sans Arabic","Inter","Noto Sans Arabic",system-ui,sans-serif;
+  --font-en:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --fs-h1:clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --fs-h2:clamp(1.55rem, 1.2rem + 1.4vw, 2.25rem);
+  --fs-h3:1.2rem;
+  --fs-body:17px;
+  --fs-lead:clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
+  --fs-sm:15px;
+  --fs-xs:13px;
+
+  /* space: 4 8 12 16 24 32 48 72 96 */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:96px;
+
+  /* shape */
+  --max:1180px;
+  --gutter:32px;
+  --r:14px;
+  --r-sm:10px;
+  --r-pill:999px;
+  --tap:44px;
+}
+@media (max-width:640px){:root{--gutter:20px;--fs-body:16px}}
