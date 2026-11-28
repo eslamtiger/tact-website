@@ -41,3 +41,11 @@ export function getVideos(placement = 'home') {
   return db().prepare('SELECT * FROM videos WHERE placement = ? ORDER BY sort, id').all(placement) as unknown as
     { id: number; title: string; url: string }[];
 }
+
+export type Lead = {
+  id: number; name: string; phone: string; service: string; problem: string; locale: string; created_at: string;
+};
+
+export function getLeads(limit = 100): Lead[] {
+  return db().prepare('SELECT * FROM leads ORDER BY created_at DESC, id DESC LIMIT ?').all(limit) as unknown as Lead[];
+}

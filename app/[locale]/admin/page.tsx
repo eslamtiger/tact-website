@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Locale } from '@/lib/routing';
 import { isAdmin } from '@/lib/auth';
-import { getSettings, getProjects, getPosts, getLinks, getVideos } from '@/lib/content';
+import { getSettings, getProjects, getPosts, getLinks, getVideos, getLeads } from '@/lib/content';
 import {
   loginAction, logoutAction, saveProjectAction, deleteProjectAction, toggleProjectAction,
   saveSettingsAction, savePostAction, deletePostAction, addLinkAction, deleteLinkAction,
@@ -53,6 +53,7 @@ export default async function AdminPage({
   const posts = getPosts(false);
   const links = getLinks('nav');
   const videos = getVideos('home');
+  const leads = getLeads();
 
   return (
     <main className="adm-wrap">
@@ -65,6 +66,28 @@ export default async function AdminPage({
           </form>
         </div>
       </header>
+
+      <section className="adm-card">
+        <h2>طلبات التشخيص ({leads.length})</h2>
+        {leads.length === 0 ? (
+          <p>لسه مفيش طلبات.</p>
+        ) : (
+          <table className="adm-table">
+            <thead><tr><th>التاريخ</th><th>الاسم</th><th>الرقم</th><th>الخدمة</th><th>المشكلة</th></tr></thead>
+            <tbody>
+              {leads.map((l) => (
+                <tr key={l.id}>
+                  <td dir="ltr">{l.created_at}</td>
+                  <td>{l.name}</td>
+                  <td dir="ltr">{l.phone}</td>
+                  <td>{l.service || '—'}</td>
+                  <td>{l.problem}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </section>
 
       <section className="adm-card">
         <h2>المشاريع</h2>

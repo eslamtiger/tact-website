@@ -29,6 +29,10 @@ function migrate(d: DatabaseSync) {
       id INTEGER PRIMARY KEY AUTOINCREMENT, label_ar TEXT, label_en TEXT, href TEXT,
       placement TEXT DEFAULT 'nav', sort INTEGER DEFAULT 0
     );
+    CREATE TABLE IF NOT EXISTS leads (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, phone TEXT NOT NULL, service TEXT DEFAULT '',
+      problem TEXT DEFAULT '', locale TEXT DEFAULT 'ar', created_at TEXT DEFAULT (datetime('now'))
+    );
     CREATE TABLE IF NOT EXISTS videos (
       id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT, url TEXT, placement TEXT DEFAULT 'home', sort INTEGER DEFAULT 0
     );
