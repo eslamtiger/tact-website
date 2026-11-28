@@ -7,11 +7,12 @@ export type Service = {
   summary: Record<Locale, string>;
   deliverables: Record<Locale, string[]>;
   shape: Record<Locale, string>;
+  extra: Record<Locale, { label: string; value: string }>;
   slug: Record<Locale, string>;
 };
 
 /**
- * Service taxonomy approved by the owner (28 Nov 2026):
+ * Service list built from the owner's 04:44 voice note as relayed by the main agent:
  * management, research, marketing, automation, digital products, video — offered as a service.
  */
 export const services: Service[] = [
@@ -28,6 +29,10 @@ export const services: Service[] = [
       en: ['10–15 day operational diagnostic', 'Management system and SOPs', 'Measurable 90-day plan']
     },
     shape: { ar: 'تشخيص مدفوع ثم مشروع أو اشتراك', en: 'Paid diagnostic, then project or retainer' },
+    extra: {
+      ar: { label: 'لمين', value: 'شركات 10–50 موظف عندها إيراد ثابت.' },
+      en: { label: 'Audience', value: 'Companies with 10–50 staff and steady revenue.' }
+    },
     slug: { ar: 'al-edara', en: 'management' }
   },
   {
@@ -43,6 +48,10 @@ export const services: Service[] = [
       en: ['Competitor and pricing analysis', 'Customer interviews and demand test', 'Positioning and pricing recommendation']
     },
     shape: { ar: 'مشروع بحثي 2–4 أسابيع', en: 'Research project, 2–4 weeks' },
+    extra: {
+      ar: { label: 'المخرج', value: 'تقرير قرار، مش تقرير معلومات.' },
+      en: { label: 'Outcome', value: 'A decision report, not an information report.' }
+    },
     slug: { ar: 'al-bahth', en: 'research' }
   },
   {
@@ -58,6 +67,10 @@ export const services: Service[] = [
       en: ['Strategy, channels and budget', 'Campaigns, content and SEO', 'Sales path and weekly reporting']
     },
     shape: { ar: 'اشتراك شهري أو حملة محددة', en: 'Monthly retainer or fixed campaign' },
+    extra: {
+      ar: { label: 'القياس', value: 'عملاء محتملون مؤهلون، مش لايكات.' },
+      en: { label: 'Measure', value: 'Qualified leads, not likes.' }
+    },
     slug: { ar: 'al-tasweeq', en: 'marketing' }
   },
   {
@@ -73,6 +86,10 @@ export const services: Service[] = [
       en: ['Automation opportunity map', 'Build with n8n and agents', 'Documentation and team training']
     },
     shape: { ar: 'تنفيذ بمشروع + دعم شهري', en: 'Project build + monthly support' },
+    extra: {
+      ar: { label: 'ملاحظة', value: 'بنستخدم أدوات مفتوحة المصدر قدر الإمكان لتقليل التكلفة.' },
+      en: { label: 'Note', value: 'We use open-source tools where possible to keep cost down.' }
+    },
     slug: { ar: 'al-atmata', en: 'automation' }
   },
   {
@@ -88,6 +105,10 @@ export const services: Service[] = [
       en: ['Website, platform or store', 'Educational game or incentive system', 'QA and performance before launch']
     },
     shape: { ar: 'مشروع بمراحل واعتماد', en: 'Staged project with sign-off' },
+    extra: {
+      ar: { label: 'المخرج', value: 'كود على GitHub + تسليم ونشر.' },
+      en: { label: 'Outcome', value: 'Code on GitHub plus handover and launch.' }
+    },
     slug: { ar: 'al-montagat', en: 'products' }
   },
   {
@@ -103,6 +124,10 @@ export const services: Service[] = [
       en: ['Script, direction and production', 'Short-form versions per platform', 'Brand asset library']
     },
     shape: { ar: 'حسب الحاجة', en: 'As needed' },
+    extra: {
+      ar: { label: 'ملاحظة', value: 'أي صورة لنساء تكون محجبة حسب طلبك.' },
+      en: { label: 'Note', value: 'Any image of women is veiled, per your instruction.' }
+    },
     slug: { ar: 'al-video', en: 'video' }
   }
 ];
@@ -124,6 +149,24 @@ export const projects = [
     summary: {
       ar: 'لعبة تعليمية بمنهج مصري، تصميم لعبة من GPT وتنفيذ هندسي عندنا، مع اختبارات آلية.',
       en: 'Educational game on the Egyptian curriculum: game design by GPT, engineering and automated tests by TACT.'
+    }
+  },
+  {
+    id: 'rawnaq',
+    status: 'in-progress' as const,
+    title: { ar: 'رونق — أنظمة مبيعات', en: 'Rawnaq — sales systems' },
+    summary: {
+      ar: 'أنظمة مبيعات ومتابعة للعملاء. المشروع قيد التنفيذ.',
+      en: 'Sales and customer follow-up systems. Still in progress.'
+    }
+  },
+  {
+    id: 'el-deeb',
+    status: 'in-progress' as const,
+    title: { ar: 'صيدليات الديب — تسويق', en: 'El-Deeb Pharmacies — marketing' },
+    summary: {
+      ar: 'تسويق ومحتوى لسلسلة صيدليات. المشروع قيد التنفيذ.',
+      en: 'Marketing and content for a pharmacy chain. Still in progress.'
     }
   }
 ];

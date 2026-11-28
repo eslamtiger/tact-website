@@ -14,7 +14,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
       <Header locale={locale} />
       <section className="svc-hero">
         <div className="wrap">
-          <p className="eyebrow"><i />Services</p>
+          <p className="eyebrow">🛠 {ar ? 'الخدمات' : 'Services'}</p>
           <h1>{ar ? 'خدمات تُطلب حسب الحاجة، بنطاق مكتوب' : 'Services, on demand, with a written scope'}</h1>
           <p className="lead">
             {ar
@@ -24,7 +24,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
         </div>
       </section>
 
-      <section style={{ paddingTop: 20 }}>
+      <section style={{ paddingTop: 14 }}>
         <div className="wrap">
           <div className="svc-list">
             {services.map((s) => (
@@ -42,12 +42,27 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                 <div className="meta">
                   <b>{ar ? 'الشكل' : 'Shape'}</b>
                   {s.shape[locale]}
+                  <b style={{ marginTop: 10 }}>{s.extra[locale].label}</b>
+                  {s.extra[locale].value}
                 </div>
               </article>
             ))}
           </div>
         </div>
       </section>
+
+      <div className="cta" id="contact">
+        <span className="shape s1" />
+        <span className="shape s2" />
+        <span className="shape s3" />
+        <div className="wrap">
+          <div>
+            <h2>{ar ? 'مش عارف تبدأ بأي خدمة؟' : 'Not sure which service to start with?'}</h2>
+            <p>{ar ? 'التشخيص هو اللي بيحدد. 45 دقيقة، ومخرج مكتوب، بدون التزام.' : 'The diagnostic decides. 45 minutes, a written output, no commitment.'}</p>
+          </div>
+          <a className="btn primary" href="mailto:hello@tact.example">{ar ? 'اطلب تشخيص' : 'Request a diagnostic'} ↗</a>
+        </div>
+      </div>
 
       <Footer locale={locale} />
     </>

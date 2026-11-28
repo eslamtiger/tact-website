@@ -21,7 +21,10 @@ export function Header({ locale }: { locale: Locale }) {
           <Link href={`/${locale}/services`}>{t('allServices')}</Link>
         </nav>
         <Link className="lang" href={`/${other}`}>{t('switch')}</Link>
-        <Link className="btn sm" href={`/${locale}#contact`}>{t('cta')}</Link>
+        {/* TODO(owner): WhatsApp number for the public button is not confirmed yet. */}
+        <Link className="btn wa sm" href={`/${locale}#contact`}>{t('whatsapp')}</Link>
+        <Link className="btn primary sm" href={`/${locale}#contact`}>{t('cta')}</Link>
+        <button className="menubtn" type="button" aria-label={t('menu')}>☰</button>
       </div>
     </header>
   );
