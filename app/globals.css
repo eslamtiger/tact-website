@@ -1,4 +1,8 @@
-/* Entry point. Styles are split by concern (v3): tokens → site → admin. */
+/* Entry point. Styles are split by concern: tokens → site (shared) → page files (v4) → admin. */
 @import './styles/tokens.css';
 @import './styles/site.css';
+@import './styles/home.css';
+@import './styles/journey.css';
+@import './styles/services.css';
+@import './styles/conversion.css';
 @import './styles/admin.css';

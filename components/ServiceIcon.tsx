@@ -1,4 +1,5 @@
-/** Monochrome line icons, one per service. Decorative: always aria-hidden. */
+/** Monochrome line icons, one per service. Decorative: always aria-hidden.
+ *  `tile` wraps the icon in a soft teal square (.icon-tile) for cards and chips. */
 const paths: Record<string, string> = {
   marketing: 'M4 14v-4l11-5v14L4 14Zm0 0 2 6h3l-1.5-5.2M18 9.5a3 3 0 0 1 0 5',
   ads: 'M3 5h18v11H3zM8 20h8M12 16v4M7 12l3-3 3 2 4-4',
@@ -11,10 +12,16 @@ const paths: Record<string, string> = {
   products: 'M3 4h18v12H3zM8 20h8M12 16v4M7 8l-2 2 2 2M17 8l2 2-2 2M13 7l-2 6'
 };
 
-export function ServiceIcon({ id, size = 24 }: { id: string; size?: number }) {
-  return (
+export function ServiceIcon({ id, size = 24, tile = false }: { id: string; size?: number; tile?: boolean }) {
+  const svg = (
     <svg className="svc-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d={paths[id] ?? paths.marketing} stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
+  );
+  if (!tile) return svg;
+  return (
+    <span className="icon-tile" aria-hidden="true">
+      {svg}
+    </span>
   );
 }

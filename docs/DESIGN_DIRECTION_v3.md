@@ -59,3 +59,65 @@
 - copper اتغمّق من `#B5643C` لـ`#A65530` عشان النص الأبيض عليه يعدّي 4.5:1.
 - إضافة: `--text-2`، `--surface`، مقياس المسافات، قائمة موبايل (درج)، شريط فعل ثابت على الموبايل، فورم تشخيص.
 - CSS اتقسم: `styles/tokens.css`، `styles/site.css`، `styles/admin.css` (الأدمن متنقل زي ما هو).
+
+---
+
+## 9. v4 changes (W1 — النظام البصري والتايبوجرافي)
+
+> الهدف: الموقع يبقى أدفى وأوثق من غير ما يعلى صوته. نفس الهوية (نحاسي = فعل، تيل = توجيه)، بس الأقسام تبان، والنص العربي يتقري براحة، وفيه سطح علامة واحد قوي.
+
+### 9.1 ألوان جديدة/متعدلة (التباين محسوب بمعادلة WCAG 2.x)
+| Token | القيمة | الوظيفة |
+|---|---|---|
+| `--paper-2` | `#EAE3D3` (كان `#EFEADF`) | أقسام متبادلة (`.band`) — فرق واضح عن `--paper` من غير خط فاصل |
+| `--brand-deep` | `#12403B` | سطح العلامة الوحيد القوي (`.surface-brand`) |
+| `--on-brand` | `#F7F4EC` | نص على brand-deep |
+| `--on-brand-2` | `#B8D3CC` | نص ثانوي / kicker / الكلمة المميزة على brand-deep |
+| `--copper-tint` | `#F8EBE2` | خلفية chip في hover/المختار |
+
+`--copper` و`--teal` و`--muted` فضلوا زي ما هما (التباين كفاية).
+
+| النص | الخلفية | النسبة | الحكم |
+|---|---|---|---|
+| `--ink` #0B1113 | `--paper-2` #EAE3D3 | 14.88:1 | AAA |
+| `--text-2` #3A3832 | `--paper-2` | 9.17:1 | AAA |
+| `--muted` #5E584E | `--paper-2` | 5.51:1 | AA |
+| `--teal` #1D5B54 | `--paper-2` | 6.14:1 | AA (kicker) |
+| `--copper` #A65530 | `--paper-2` | 4.14:1 | **لا يُستخدم كنص صغير** على band؛ الروابط `.more` المكشوفة جوه `.band` بتاخد `--copper-dk` |
+| `--copper-dk` #8E4626 | `--paper-2` | 5.38:1 | AA |
+| `--copper` #A65530 | `--paper` #F7F4EC | 4.82:1 | AA |
+| أبيض | `--brand-deep` #12403B | 11.52:1 | AAA |
+| `--on-brand` #F7F4EC | `--brand-deep` | 10.49:1 | AAA |
+| `--on-brand-2` #B8D3CC | `--brand-deep` | 7.26:1 | AAA |
+| `--copper` #A65530 | `--copper-tint` #F8EBE2 | 4.53:1 | AA (حد أدنى) |
+| `--copper-dk` #8E4626 | `--copper-tint` | 5.88:1 | AA — ده لون نص الـchip المختار |
+| `--ink` | `--copper-tint` | 16.28:1 | AAA |
+| `--teal` #1D5B54 | `--teal-soft` #E3EEEB | 6.61:1 | AA (أيقونة الـtile) |
+| `--teal` | `--surface` #FFF | 7.85:1 | AAA |
+| `--muted` | `--surface` | 7.04:1 | AAA (dt جوه الكروت) |
+| `--brand-deep` | `--on-brand` (أرقام step-list على brand) | 10.49:1 | AAA |
+| أبيض | `--teal` (أرقام step-list) | 7.85:1 | AAA |
+| أبيض | `--copper` (`.btn.primary`, `.btn.lg`) | 5.30:1 | AA |
+
+### 9.2 التايبوجرافي
+- عربي: `--fs-sm` بقى 16px و`--fs-xs` بقى 14px (Plex العربي بيبان أصغر وأخف من Inter بنفس المقاس). الإنجليزي فضل 15/13.
+- `--fs-card`: نص الكروت والفقرات جوه المكونات = **16px موبايل / 17px من 1024px** في العربي، و16px في الإنجليزي. مطبّق على `.pcard dd`، `.stage p/dd`، `.prob ul`، `.prob-get`، `.cap p`، `.svc dd`، `.svc-side`، `.work p`، `.why p`، `.situation > p`، `.need-head p`، `.sec-head p`.
+- `--fs-label` 14px وزن 600: `dt`، `.prob-k`، `.svc-side h4`، `.badge`، عناوين الفوتر. `--fs-kicker` 14px عربي / 13px إنجليزي uppercase.
+- `--fs-h1-hero`: `clamp(2rem, 1.55rem + 1.9vw, 3rem)` — 32px على 360، 48px سقف على الديسكتوب، لعنوان هيرو من سطرين. `.hero h1` بيستخدمه.
+- h1 العربي line-height 1.4. مفيش letter-spacing سالب على العربي (متأمّن بقاعدة صريحة).
+- Inter 500 اتحمّل (`@fontsource/inter/latin-500.css`) عشان `.prob-get` و`.svc-side p` بيستخدموا 500. الأوزان المتاحة: Plex 400/500/600/700، Inter 400/500/600/700.
+
+### 9.3 أدوات مشتركة جديدة (`app/styles/site.css`، موثقة في أول الملف)
+- `.chip-group` / `.chip`: روابط pill، ارتفاع ≥ 44px، أيقونة + اسم، حد `--line-2`، hover/مختار (`aria-pressed="true"`، `aria-current`، `.is-on`) = خلفية `--copper-tint` ونص `--copper-dk`. بتلف صح في RTL وLTR، gap 8px.
+- `.icon-tile`: مربع 40px زواياه 10px، خلفية `--teal-soft`، أيقونة تيل في النص. جوه `.chip` بيصغر لـ28px. `<ServiceIcon id="ai" tile />` بيرسمه.
+- `.surface-brand`: قسم على `--brand-deep` بنص `--on-brand`؛ الـkicker والـ`.hl` والـlead بـ`--on-brand-2`؛ الكروت جواه بتفضل بيضا بنص ink. **قسم واحد بس في الصفحة** (غير الفورم الداكن).
+- `.btn.lg`: ارتفاع 52px ونص 17px. `.btn.wa` للواتساب بس.
+- `.step-list`: `<ol>` أرقامه CSS counter (أرقام غربية دايمًا)، خط واصل بين الخطوات، بيشتغل RTL/LTR وجوه `.surface-brand` و`.contact`.
+- `.card`: كارت سطح عام بنفس شكل `.pcard`.
+- ملفات CSS لكل صفحة: `home.css` (W3)، `journey.css` (W4)، `services.css` (W3)، `conversion.css` (W5)، متعملها import بعد `site.css` وقبل `admin.css`.
+
+### 9.4 قاعدة الأرقام (واحدة)
+**أرقام غربية (0-9) في كل مكان، حتى في الواجهة العربية** — مدد، خطوات، أرقام مراحل، تليفونات. ممنوع ١٢٣ في أي نص. W2 بيشيل الأرقام الهندية من النصوص (`i18n`، `lib/*`). أرقام القوائم المرقمة بتيجي من CSS (`decimal`) مش من النص.
+
+### 9.5 الأقسام
+`.band` بقى `--paper-2` الأغمق ومن غير خطوط فوق وتحت: الفصل بين الأقسام بالدرجة اللونية بس. التبادل: paper ← band ← paper ← band ← الفورم الداكن.

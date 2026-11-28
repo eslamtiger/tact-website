@@ -1,19 +1,23 @@
-/* TACT tokens — v3. See docs/DESIGN_DIRECTION_v3.md */
+/* TACT tokens — v3, extended in v4. See docs/DESIGN_DIRECTION_v3.md ("v4 changes") */
 :root{
   /* colour: every value has a job */
   --ink:#0B1113;        /* primary text, dark band */
-  --text-2:#3A3832;     /* body copy (10.7:1 on paper) */
-  --muted:#5E584E;      /* secondary text (6.4:1 paper, 5.9:1 paper-2) */
+  --text-2:#3A3832;     /* body copy (10.7:1 paper, 9.2:1 paper-2) */
+  --muted:#5E584E;      /* secondary text (6.4:1 paper, 5.5:1 paper-2, 7.0:1 surface) */
   --paper:#F7F4EC;      /* page */
-  --paper-2:#EFEADF;    /* alternating bands */
+  --paper-2:#EAE3D3;    /* alternating bands — v4: visibly warmer/darker than paper */
   --surface:#FFFFFF;    /* cards, form */
   --line:#DCD5C7;       /* borders */
-  --line-2:#C9C0AE;     /* input borders, stronger dividers */
-  --copper:#A65530;     /* ACTION: primary button, "go" links (white on it 5.3:1) */
-  --copper-dk:#8E4626;
+  --line-2:#C9C0AE;     /* input borders, stronger dividers, chip borders */
+  --copper:#A65530;     /* ACTION: primary button, "go" links (white on it 5.3:1; 4.8:1 on paper) */
+  --copper-dk:#8E4626;  /* hover; copper text on paper-2 / copper-tint (5.4:1 / 5.9:1) */
   --copper-soft:#F3E4DA;
-  --teal:#1D5B54;       /* ORIENTATION: kickers, stage numbers, highlighted words (7.1:1) */
-  --teal-soft:#E3EEEB;
+  --copper-tint:#F8EBE2;/* v4: hover/selected chip background (copper 4.5:1, copper-dk 5.9:1, ink 16.3:1) */
+  --teal:#1D5B54;       /* ORIENTATION: kickers, stage numbers, highlighted words (7.9:1 surface, 6.1:1 paper-2) */
+  --teal-soft:#E3EEEB;  /* icon tiles (teal on it 6.6:1) */
+  --brand-deep:#12403B; /* v4: the one strong brand surface (white 11.5:1) */
+  --on-brand:#F7F4EC;   /* text on brand-deep (10.5:1) */
+  --on-brand-2:#B8D3CC; /* secondary text / kickers on brand-deep (7.3:1) */
   --on-dark:#F7F4EC;
   --on-dark-2:#B9C2BE;  /* 10.4:1 on ink */
   --wa:#167A40;         /* WhatsApp, only when a real number exists (white 5.4:1) */
@@ -23,12 +27,18 @@
   --font-ar:"IBM Plex Sans Arabic","Inter","Noto Sans Arabic",system-ui,sans-serif;
   --font-en:"Inter","IBM Plex Sans Arabic",system-ui,sans-serif;
   --fs-h1:clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --fs-h1-hero:clamp(2rem, 1.55rem + 1.9vw, 3rem); /* v4: shorter, bolder 2-line hero */
   --fs-h2:clamp(1.55rem, 1.2rem + 1.4vw, 2.25rem);
   --fs-h3:1.2rem;
   --fs-body:17px;
   --fs-lead:clamp(1.0625rem, 1rem + .3vw, 1.1875rem);
   --fs-sm:15px;
   --fs-xs:13px;
+  --fs-card:16px;       /* v4: card/body text inside components */
+  --fs-label:14px;      /* v4: dt, small labels (weight 600) */
+  --fs-kicker:14px;     /* v4: section kickers */
+  --lh-card:1.75;
+  --lh-h1:1.4;
 
   /* space: 4 8 12 16 24 32 48 72 96 */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:72px;--s9:96px;
@@ -41,4 +51,9 @@
   --r-pill:999px;
   --tap:44px;
 }
+/* Arabic: Plex reads smaller/lighter than Inter at the same px, so the small steps go up one notch. */
+html[dir="rtl"]{--fs-sm:16px;--fs-xs:14px}
+@media (min-width:1024px){html[dir="rtl"]{--fs-card:17px}}
+/* English: Inter at 16px card text; uppercase kickers may stay 13px. */
+html[dir="ltr"]{--fs-kicker:13px;--lh-card:1.6;--lh-h1:1.15}
 @media (max-width:640px){:root{--gutter:20px;--fs-body:16px}}
