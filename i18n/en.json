@@ -1,53 +1,116 @@
 {
+  "meta": {
+    "homeTitle": "TACT — marketing, ads, AI, management and automation for your business",
+    "homeDesc": "Struggling with sales, management or manual work? TACT offers marketing, paid ads, AI, management consulting, market research, automation, video and digital products, as you need them.",
+    "journeyTitle": "Your journey with us",
+    "journeyDesc": "From your problem to a working fix: what you get at each stage, the problems we solve, and what the team can do.",
+    "servicesTitle": "Services",
+    "servicesDesc": "Nine services to pick from: marketing, paid ads, marketing consulting, video, management consulting, research, AI, automation and digital products."
+  },
   "nav": {
     "services": "Services",
-    "method": "Method",
-    "work": "Work",
-    "why": "Why TACT",
-    "allServices": "All services",
+    "journey": "Your journey",
+    "work": "Current work",
+    "home": "Home",
     "cta": "Book a diagnostic",
-    "switch": "ع",
+    "switch": "العربية",
+    "switchShort": "ع",
     "whatsapp": "WhatsApp",
-    "menu": "Menu"
+    "menu": "Open menu",
+    "close": "Close menu",
+    "skip": "Skip to content"
   },
   "hero": {
-    "eyebrow": "Consulting and execution · Cairo and the Gulf",
-    "title": "We build your growth system: management, marketing and automation, with numbers you can follow.",
-    "lead": "We start with a clear diagnosis, then build what your company actually needs — a management system, a marketing plan, an automation stack, or content — and leave you with something that runs without us.",
-    "primary": "Book a 45-minute diagnostic",
-    "secondary": "See services",
-    "note": "Not a slide deck: every engagement has a written deliverable, a metric, and a review date."
+    "eyebrow": "Consulting and execution · Egypt and the Gulf",
+    "titleA": "Need more customers, calmer management, or faster work?",
+    "titleB": "We have the service, and we do it with you.",
+    "lead": "Marketing, paid ads, AI, management and marketing consulting, market research and automation. You tell us the problem; we tell you where to start, then build it and measure it.",
+    "primary": "Book a diagnostic session",
+    "secondary": "Pick what you need",
+    "note": "The diagnostic takes 45 minutes and you leave with written priorities, before any financial commitment."
   },
-  "proof": {
-    "label": "Currently building",
-    "status": "in progress"
-  },
-  "services": {
-    "kicker": "Services",
-    "title": "Services, on demand",
-    "lead": "You do not have to buy everything. Take the part you need, by project or by monthly retainer."
+  "pick": {
+    "kicker": "Pick what you need",
+    "title": "Everything your business needs, in one place",
+    "lead": "Take one service or combine several. Start from the need that sounds like you.",
+    "problem": "Your problem",
+    "get": "You get",
+    "link": "See the journey",
+    "all": "Full service details"
   },
   "method": {
-    "kicker": "Method",
-    "title": "Four steps, one clear engagement",
-    "lead": "Every step has a written output and your approval before the next one."
+    "kicker": "How we work with you",
+    "title": "Four stages, and you decide at the end of each",
+    "lead": "Every stage ends with a written output, and nothing moves on without your approval.",
+    "more": "See your journey in detail"
   },
   "work": {
-    "kicker": "Work",
-    "title": "Our work, stated plainly",
-    "lead": "Each project is labelled as it really is. No invented numbers, no fabricated testimonials."
+    "kicker": "Current work",
+    "title": "Projects we are working on now",
+    "lead": "Each project is labelled as it really is. No invented numbers, no testimonials.",
+    "status": "In progress"
   },
   "why": {
     "kicker": "Why TACT",
-    "title": "Why TACT rather than another agency?"
+    "title": "What changes for you when you work with us"
   },
-  "cta": {
-    "title": "Start with a diagnostic. 45 minutes, written output.",
-    "lead": "Send us your current problem and we reply with a time and the diagnostic scope before any financial commitment.",
-    "button": "Request a diagnostic"
+  "form": {
+    "kicker": "Start here",
+    "title": "Tell us the problem, and we will get back to you",
+    "lead": "Four fields. We reply with a time for your diagnostic and what we will look at.",
+    "name": "Your name",
+    "phone": "Mobile or WhatsApp number",
+    "service": "What do you need?",
+    "serviceUnsure": "Not sure, help me choose",
+    "problem": "Your problem, in one line",
+    "problemHint": "e.g. we spend on ads but orders stay low",
+    "submit": "Send request",
+    "sending": "Sending…",
+    "ok": "Got it. We will get back to you on the number you gave.",
+    "err": "Something is missing: add your name and number.",
+    "or": "Or email us at",
+    "privacy": "Your details are only used to reply to you."
+  },
+  "journey": {
+    "eyebrow": "Your journey",
+    "title": "From “I have a problem” to “I have a system that works”",
+    "lead": "This page shows exactly what you go through: what you get at each stage, the problems we solve, and what the team can do.",
+    "s1k": "1 · Your situation",
+    "s1t": "Where are you right now?",
+    "s1l": "Pick the line closest to your situation and we will take you to the problems we solve for it.",
+    "s2k": "2 · The stages",
+    "s2t": "What you get at each stage",
+    "get": "You get",
+    "doing": "We do",
+    "you": "We need from you",
+    "decision": "Your decision",
+    "s3k": "3 · The problems",
+    "s3t": "Problems we solve, service by service",
+    "s3l": "If your problem is on this list, you are in the right place.",
+    "s4k": "4 · The team",
+    "s4t": "What the team can do",
+    "s4l": "One team covers management, marketing and technology, so you do not juggle several agencies.",
+    "how": "How we work",
+    "s5k": "5 · Next step"
+  },
+  "svcPage": {
+    "eyebrow": "Services",
+    "title": "Nine services. You pick what you need.",
+    "lead": "Each one states your problem, what you get, and how the engagement works. Not sure where to start? The diagnostic decides.",
+    "jump": "Jump to",
+    "deliverables": "What you receive",
+    "shape": "Engagement",
+    "journey": "Your journey for this service",
+    "ctaTitle": "Not sure which service to start with?",
+    "ctaLead": "Tell us the problem. The diagnostic decides."
+  },
+  "sticky": {
+    "cta": "Book a diagnostic"
   },
   "footer": {
     "tagline": "Operational growth partner for small and mid-sized companies in Egypt and the Gulf.",
+    "site": "Site",
+    "contact": "Contact",
     "rights": "© 2026 TACT. All rights reserved."
   }
 }
