@@ -89,7 +89,7 @@ function ServicesView({ locale }: { locale: Locale }) {
                       <h4>{s('shape')}</h4>
                       <p>{sv.shape[locale]}</p>
                       <div className="svc-actions">
-                        <a className="btn primary sm" href="#contact" data-service={sv.id}>
+                        <a className="btn soft sm" href="#contact" data-service={sv.id}>
                           {s('start')}
                           <span className="sr-only"> — {sv.title[locale]}</span>
                         </a>

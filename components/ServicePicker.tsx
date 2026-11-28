@@ -26,7 +26,7 @@ export function ServicePicker({ locale }: { locale: Locale }) {
                 </div>
                 <p className="pcard-problem">{s.problem[locale]}</p>
                 <div className="pcard-actions">
-                  <a className="btn primary sm" href="#contact" data-service={s.id}>
+                  <a className="btn soft sm" href="#contact" data-service={s.id}>
                     {t('start')}
                     <span className="sr-only"> — {s.title[locale]}</span>
                   </a>

@@ -46,6 +46,7 @@ export function NeedScope({ titles, children }: { titles: Record<NeedKey, string
     const url = new URL(window.location.href);
     url.searchParams.set('need', n);
     window.history.replaceState(window.history.state, '', url);
+    window.dispatchEvent(new CustomEvent('tact:need', { detail: n }));
   }, []);
 
   // generic CTAs anywhere on the page (header, sticky bar, page buttons) carry the need

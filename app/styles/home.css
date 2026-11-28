@@ -44,27 +44,30 @@ html[dir="rtl"] .svc-index .chip{font-size:var(--fs-sm)}
 }
 
 /* ---------- service picker: light cards ---------- */
+#services .sec-head p.one-team{margin-block-start:var(--s2);color:var(--text-2);font-weight:500}
 .pcard-lite{gap:var(--s3)}
 .pcard-lite .pcard-top{gap:var(--s3)}
 .pcard-lite h4{font-size:var(--fs-h3);line-height:1.4}
 .pcard-problem{font-size:var(--fs-card);line-height:var(--lh-card);color:var(--text-2)}
 .pcard-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-block-start:auto;padding-block-start:var(--s2)}
+.pcard-actions .more{margin-block-start:0}
 .pcard-lite:target{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
-
+.pick-all{margin-block-start:var(--s5)}
 
 @media (max-width:760px){
-  .picker{gap:var(--s6)}
+  .picker{gap:var(--s5)}
   .need{gap:var(--s3)}
+  .need:not(:first-child){padding-block-start:var(--s5)}
   .need-head h3{font-size:var(--fs-h3)}
   .need-head p{margin-block-start:var(--s1)}
   .need-cards{gap:var(--s3)}
-  /* icon beside the text block: name and problem share one column */
-  .pcard-lite{display:grid;grid-template-columns:40px 1fr;column-gap:var(--s3);row-gap:var(--s1);padding:var(--s4)}
-  .pcard-lite .pcard-top{display:contents}
-  .pcard-lite .icon-tile{grid-row:1 / span 2}
-  .pcard-lite h4{grid-column:2;align-self:center}
-  .pcard-problem,.pcard-actions{grid-column:2}
-  .pcard-actions{padding-block-start:var(--s2)}
+  /* compact card: small icon inline with the name, problem and actions use the full width */
+  .pcard-lite{padding:var(--s4);gap:var(--s2)}
+  .pcard-lite .pcard-top{gap:var(--s2)}
+  .pcard-lite .icon-tile{width:32px;height:32px;border-radius:8px}
+  .pcard-lite .icon-tile .svc-icon{width:18px;height:18px}
+  .pcard-actions{flex-wrap:wrap;gap:0 var(--s4);padding-block-start:0}
+  .pick-all{margin-block-start:var(--s3)}
 }
 
 /* ---------- how we work: the one brand moment ---------- */
@@ -74,9 +77,16 @@ html[dir="rtl"] .svc-index .chip{font-size:var(--fs-sm)}
 /* ---------- projects: tie each one to the service it proves ---------- */
 .work article{display:flex;flex-direction:column}
 .work h3{margin-block:0 var(--s2)}
-.work-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s4);margin-block-start:auto;padding-block-start:var(--s3);border-block-start:1px dashed var(--line-2)}
-.work article > p{margin-block-end:var(--s4)}
-.work .work-svc{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);font-size:var(--fs-sm);color:var(--muted)}
+.work{container-type:inline-size}
+.work-foot{display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--s3);margin-block-start:auto;padding-block-start:var(--s2);border-block-start:1px dashed var(--line-2)}
+.work-foot .badge{flex:none;white-space:nowrap}
+.work article > p{margin-block-end:var(--s3)}
+.work .work-svc{display:flex;flex-wrap:nowrap;align-items:center;gap:0 var(--s1);min-width:0;font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}
+/* only a very narrow card (< 300px) lets the service line drop under the badge */
+@container (max-width:300px){
+  .work-foot{flex-wrap:wrap;row-gap:0}
+  .work .work-svc{white-space:normal;flex-wrap:wrap}
+}
 .work-svc a{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:600;color:var(--copper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .work-svc a:hover{color:var(--copper-dk)}
 
@@ -123,9 +133,4 @@ html[dir="rtl"] .faq-item[open] .faq-chev{transform:translateY(2px) rotate(-225d
   .work{gap:var(--s3)}
   .work article{padding:var(--s4)}
   .work h3{margin-block:0 var(--s1)}
-  /* why: index number inline with the title */
-  .why > div{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s3);align-items:baseline}
-  .why > div > *{grid-column:2}
-  .why-n{grid-column:1;grid-row:1;margin:0}
-  .why h3{grid-row:1}
 }

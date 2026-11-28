@@ -89,10 +89,12 @@
   .sit-opt{padding:var(--s4) var(--s5)}
 }
 @media (max-width:640px){
-  .tl-step{grid-template-columns:36px 1fr;column-gap:var(--s3)}
-  .tl-n{width:36px;height:36px;font-size:13px}
-  .tl-step:not(:last-child)::after{inset-inline-start:17px;inset-block-start:40px}
-  .tl-body{padding:var(--s4)}
+  /* number circle sits above its card, so the card uses the full width */
+  .tl-step{grid-template-columns:1fr;row-gap:var(--s2)}
+  .tl-n{width:32px;height:32px;font-size:13px}
+  .tl-body{grid-column:1}
+  .tl-step:not(:last-child)::after{display:none}
+  .tl-body{padding:var(--s4) var(--s2)}
   .tl-body h3{margin-block-end:var(--s3)}
   .tl-dl{gap:var(--s3)}
   /* label runs into its text on phones: saves a line per row */
@@ -126,7 +128,6 @@
   .caplist li{padding-block-start:var(--s3)}
   .tl-dl{gap:var(--s2)}
   .timeline{gap:var(--s4)}
-  .tl-step:not(:last-child)::after{inset-block-end:calc(-1 * var(--s4) + 4px)}
 }
 @media (max-width:640px){
   .jr-probs .prob{padding:var(--s4) var(--s5)}

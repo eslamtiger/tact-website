@@ -63,6 +63,8 @@ export function LeadForm({
   const init = resolve(preselect);
   const [service, setService] = useState(state.values?.service || init?.service || 'unsure');
   const [need, setNeed] = useState(init?.need ?? '');
+  // true while the current service is 'unsure' or was set by a need (a need may then update it); false once the visitor picked a service
+  const needOwned = useRef(!init || !!init.need);
   const [errs, setErrs] = useState<Errs>({});
 
   // Preselect from ?service= and from any a[data-service] link (the click handler runs before the browser scrolls to #contact).
@@ -72,15 +74,27 @@ export function LeadForm({
       if (r) {
         setService(r.service);
         setNeed(r.need);
+        needOwned.current = !!r.need || r.service === 'unsure';
       }
     };
-    apply(new URLSearchParams(window.location.search).get('service'));
+    const qs = new URLSearchParams(window.location.search);
+    const qService = qs.get('service');
+    const qNeed = qs.get('need');
+    if (qService) apply(qService);
+    else if (qNeed) apply(`need:${qNeed}`);
+    const onNeed = (e: Event) => {
+      if (needOwned.current) apply(`need:${(e as CustomEvent<string>).detail}`);
+    };
+    window.addEventListener('tact:need', onNeed);
     const onClick = (e: MouseEvent) => {
       const a = (e.target as Element | null)?.closest?.('a[data-service]');
       if (a) apply(a.getAttribute('data-service'));
     };
     document.addEventListener('click', onClick);
-    return () => document.removeEventListener('click', onClick);
+    return () => {
+      document.removeEventListener('click', onClick);
+      window.removeEventListener('tact:need', onNeed);
+    };
   }, [resolve]);
 
   // Server-side validation result -> field messages, and focus the first invalid field.
@@ -228,6 +242,7 @@ export function LeadForm({
           onChange={(e) => {
             setService(e.target.value);
             setNeed('');
+            needOwned.current = e.target.value === 'unsure';
           }}
           aria-invalid={errs.service ? true : undefined}
         >
@@ -256,7 +271,11 @@ export function LeadForm({
           placeholder={labels.problemHint}
         />
       </div>
-      {state.status === 'error' || anyErr ? (
+      {anyErr ? (
+        <p className="sr-only" role="alert">
+          {[errs.name && m.name, errs.phone && m.phone, errs.service && m.service].filter(Boolean).join(' ')}
+        </p>
+      ) : state.status === 'error' ? (
         <p className="lead-err" role="alert" aria-live="assertive">
           {labels.err}
         </p>

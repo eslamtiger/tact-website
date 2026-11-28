@@ -122,7 +122,7 @@ function JourneyView({ locale }: { locale: Locale }) {
                     <p className="prob-k">{t('pick.get')}</p>
                     <p className="prob-get">{s.outcome[locale]}</p>
                     <div className="prob-acts">
-                      <a className="btn primary sm" href="#contact" data-service={s.id}>
+                      <a className="btn soft sm" href="#contact" data-service={s.id}>
                         {t('pick.start')}
                         <span className="sr-only"> — {s.title[locale]}</span>
                       </a>

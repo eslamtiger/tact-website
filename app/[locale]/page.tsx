@@ -28,17 +28,10 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
   return <HomeView locale={locale} />;
 }
 
-const why = {
-  ar: [
-    ['مكان واحد بدل خمس وكالات', 'الإدارة والتسويق والإعلانات والتقنية عند فريق واحد، فالتسويق بيتربط بالمبيعات والعمليات بدل ما كل جزء يشتغل لوحده.'],
-    ['تنفيذ، مش ورق وخلاص', 'بنفضل معاك لحد ما النظام يشتغل. التقرير بداية الشغل، مش نهايته.'],
-    ['تعرف هتدفع في إيه', 'العرض مكتوب: اللي داخل، واللي خارج، والسعر، وإزاي هنقيس. ومفيش مرحلة بتبدأ من غير موافقتك.']
-  ],
-  en: [
-    ['One place instead of five agencies', 'Management, marketing, ads and technology sit with one team, so marketing connects to sales and operations instead of running alone.'],
-    ['Execution, not paperwork', 'We stay until the system runs. The report is where the work starts, not where it ends.'],
-    ['You know what you pay for', 'A written proposal: what is in, what is out, the price, and how we measure it. No stage starts without your approval.']
-  ]
+/** One line under the services lead: one team instead of several agencies (no counts). */
+const oneTeam = {
+  ar: 'فريق واحد للإدارة والتسويق والإعلانات والتقنية، فمش هتلف على أكتر من وكالة.',
+  en: 'One team for management, marketing, ads and technology, so you do not juggle several agencies.'
 } as const;
 
 /** Which service each current project is evidence for (by project id). Unknown ids show no link. */
@@ -95,10 +88,16 @@ function HomeView({ locale }: { locale: Locale }) {
               <div>
                 <h2 id="services-title">{t('pick.kicker')}</h2>
                 <p>{t('pick.lead')}</p>
+                <p className="one-team">{oneTeam[locale]}</p>
               </div>
-              <Link className="btn ghost sm" href={`/${locale}/services`}>{t('pick.all')}</Link>
             </div>
             <ServicePicker locale={locale} />
+            <p className="pick-all">
+              <Link className="more" href={`/${locale}/services`}>
+                {t('pick.all')}
+                <span className="arrow" aria-hidden="true" />
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -140,26 +139,6 @@ function HomeView({ locale }: { locale: Locale }) {
                     ) : null}
                   </div>
                 </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="why" className="band" aria-labelledby="why-title">
-          <div className="wrap">
-            <div className="sec-head">
-              <div>
-                <p className="kicker">{t('why.kicker')}</p>
-                <h2 id="why-title">{t('why.title')}</h2>
-              </div>
-            </div>
-            <div className="why">
-              {why[locale].map(([title, body], i) => (
-                <div key={title}>
-                  <span className="why-n" aria-hidden="true">{`0${i + 1}`}</span>
-                  <h3>{title}</h3>
-                  <p>{body}</p>
-                </div>
               ))}
             </div>
           </div>
