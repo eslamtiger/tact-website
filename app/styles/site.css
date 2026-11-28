@@ -9,6 +9,8 @@
    .surface-brand   section variant on --brand-deep with --on-brand text; kicker/lead/links adjusted.
                     Cards inside (.pcard .prob .cap .stage .svc .situation .work article .card) stay --surface/ink.
    .btn.lg          large CTA, min-height 52px, 17px text. Combine: .btn.primary.lg
+   .btn.soft        quiet copper CTA (--copper-tint bg, copper-dk text, 5.9:1) for repeated card actions.
+                    Solid .btn.primary stays for the one main action per view (hero, header, sticky bar, form submit).
    .btn.wa          WhatsApp green — only for WhatsApp links, only when a real number exists.
    .step-list       <ol> numbered vertical list (CSS counter, Western digits), connector line, RTL-safe.
                     Each <li> holds an <h3>/<b> title and a <p>.
@@ -53,6 +55,8 @@ p{margin:0;text-wrap:pretty}
 .btn.primary:disabled{opacity:.7;cursor:progress}
 .btn.ghost{background:transparent;border-color:var(--line-2);color:var(--ink)}
 .btn.ghost:hover{background:var(--surface);border-color:var(--ink)}
+.btn.soft{background:var(--copper-tint);color:var(--copper-dk);border-color:transparent}
+.btn.soft:hover{border-color:var(--copper);background:var(--copper-tint)}
 .btn.wa{background:var(--wa);color:#fff}
 .btn.wa:hover{filter:brightness(.92)}
 .btn.sm{padding:var(--s2) var(--s4)}
