@@ -27,7 +27,10 @@ export const stages: Stage[] = [
       ar: 'بنسمعك، وبنبص على أرقامك وقنواتك وطريقة شغلك، وبنفصل العَرَض عن السبب.',
       en: 'We listen, look at your numbers, channels and workflow, and separate symptoms from causes.'
     },
-    you: { ar: 'ساعة من وقتك، وأي بيانات متاحة عندك.', en: 'An hour of your time and whatever data you have.' },
+    you: {
+      ar: '45 دقيقة من وقتك، وأي بيانات متاحة عندك. من غير أي التزام مالي.',
+      en: '45 minutes of your time and whatever data you have. No financial commitment.'
+    },
     decision: { ar: 'تكمل معانا ولا لأ. القرار ليك.', en: 'Whether to continue with us. Your call.' }
   },
   {

@@ -40,7 +40,7 @@ function migrate(d: DatabaseSync) {
 
   const defaults: Record<string, string> = {
     whatsapp: '',
-    contact_email: 'hello@tact.example',
+    contact_email: '',
     instagram: '',
     linkedin: '',
     site_title_ar: 'TACT — شريك النمو التشغيلي',
@@ -59,8 +59,8 @@ function migrate(d: DatabaseSync) {
         'بناء منصة للسنتر التعليمي: صفحات، إدارة محتوى، وتشغيل للمدرسين. المشروع في مرحلة البناء.',
         'Platform for a learning centre: pages, content management and teacher operations. Still in build.', 1],
       ['math-quest', 'Math Quest — لعبة تعليمية للرياضيات', 'Math Quest — a maths learning game',
-        'لعبة تعليمية بمنهج مصري، تصميم لعبة من GPT وتنفيذ هندسي عندنا، مع اختبارات آلية.',
-        'Educational game on the Egyptian curriculum: game design by GPT, engineering and automated tests by TACT.', 2],
+        'لعبة تعليمية للرياضيات على المنهج المصري، بنبنيها ونختبرها في TACT. المشروع قيد التنفيذ.',
+        'A maths learning game built on the Egyptian curriculum, engineered and tested by TACT. Still in progress.', 2],
       ['rawnaq', 'رونق — أنظمة مبيعات', 'Rawnaq — sales systems',
         'أنظمة مبيعات ومتابعة للعملاء. المشروع قيد التنفيذ.', 'Sales and customer follow-up systems. Still in progress.', 3],
       ['el-deeb', 'صيدليات الديب — تسويق', 'El-Deeb Pharmacies — marketing',

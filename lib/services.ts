@@ -143,7 +143,10 @@ export const services: Service[] = [
       ar: ['تشخيص تشغيلي 10–15 يوم', 'هيكل وأدوار ومؤشرات', 'إجراءات تشغيل (SOP)', 'خطة 90 يوم قابلة للقياس'],
       en: ['10–15 day operational diagnostic', 'Structure, roles and KPIs', 'Standard operating procedures', 'Measurable 90-day plan']
     },
-    shape: { ar: 'تشخيص مدفوع ثم مشروع أو اشتراك', en: 'Paid diagnostic, then project or retainer' },
+    shape: {
+      ar: 'جلسة تشخيص أولى، وبعدها تشخيص إداري متعمق أو مشروع أو اشتراك شهري',
+      en: 'A first diagnostic session, then an in-depth management diagnostic, a project or a retainer'
+    },
     problems: {
       ar: ['مفيش حد غيرك يعرف الأرقام الحقيقية.', 'نفس المشكلة بتتكرر كل شهر.', 'التعيين بيزوّد التكلفة مش الإنتاج.'],
       en: ['No one but you knows the real numbers.', 'The same problem repeats every month.', 'Hiring adds cost, not output.']
@@ -267,42 +270,3 @@ export const services: Service[] = [
 ];
 
 export const servicesByNeed = (id: NeedId) => services.filter((s) => s.need === id);
-
-export const projects = [
-  {
-    id: 'maarej',
-    status: 'in-progress' as const,
-    title: { ar: 'معارج — منصة تعليمية', en: 'Maarej — education platform' },
-    summary: {
-      ar: 'بناء منصة للسنتر التعليمي: صفحات، إدارة محتوى، وتشغيل للمدرسين. المشروع في مرحلة البناء.',
-      en: 'Platform for a learning centre: pages, content management and teacher operations. Still in build.'
-    }
-  },
-  {
-    id: 'math-quest',
-    status: 'in-progress' as const,
-    title: { ar: 'Math Quest — لعبة تعليمية للرياضيات', en: 'Math Quest — a maths learning game' },
-    summary: {
-      ar: 'لعبة تعليمية بمنهج مصري، تصميم لعبة من GPT وتنفيذ هندسي عندنا، مع اختبارات آلية.',
-      en: 'Educational game on the Egyptian curriculum: game design by GPT, engineering and automated tests by TACT.'
-    }
-  },
-  {
-    id: 'rawnaq',
-    status: 'in-progress' as const,
-    title: { ar: 'رونق — أنظمة مبيعات', en: 'Rawnaq — sales systems' },
-    summary: {
-      ar: 'أنظمة مبيعات ومتابعة للعملاء. المشروع قيد التنفيذ.',
-      en: 'Sales and customer follow-up systems. Still in progress.'
-    }
-  },
-  {
-    id: 'el-deeb',
-    status: 'in-progress' as const,
-    title: { ar: 'صيدليات الديب — تسويق', en: 'El-Deeb Pharmacies — marketing' },
-    summary: {
-      ar: 'تسويق ومحتوى لسلسلة صيدليات. المشروع قيد التنفيذ.',
-      en: 'Marketing and content for a pharmacy chain. Still in progress.'
-    }
-  }
-];

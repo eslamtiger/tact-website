@@ -22,12 +22,14 @@
   },
   "hero": {
     "eyebrow": "Consulting and execution · Egypt and the Gulf",
-    "titleA": "Need more customers, calmer management, or faster work?",
-    "titleB": "We have the service, and we do it with you.",
-    "lead": "Marketing, paid ads, AI, management and marketing consulting, market research and automation. You tell us the problem; we tell you where to start, then build it and measure it.",
+    "titleA": "Everything your business needs to grow,",
+    "titleB": "under one roof.",
+    "lead": "Marketing, paid ads, AI, management and marketing consulting, market research and automation, delivered with you.",
     "primary": "Book a diagnostic session",
     "secondary": "Pick what you need",
-    "note": "The diagnostic takes 45 minutes and you leave with written priorities, before any financial commitment."
+    "note": "A 45-minute diagnostic. You leave with written priorities, before any financial commitment.",
+    "indexTitle": "Jump to the service you need",
+    "wa": "Chat on WhatsApp"
   },
   "pick": {
     "kicker": "Pick what you need",
@@ -35,8 +37,10 @@
     "lead": "Take one service or combine several. Start from the need that sounds like you.",
     "problem": "Your problem",
     "get": "You get",
-    "link": "See the journey",
-    "all": "Full service details"
+    "link": "How we solve it",
+    "all": "Full service details",
+    "start": "Start with this",
+    "more": "Details"
   },
   "method": {
     "kicker": "How we work with you",
@@ -47,12 +51,27 @@
   "work": {
     "kicker": "Current work",
     "title": "Projects we are working on now",
-    "lead": "Each project is labelled as it really is. No invented numbers, no testimonials.",
-    "status": "In progress"
+    "lead": "These are live projects, and each card shows the service we are delivering in it.",
+    "status": "In progress",
+    "proves": "Service:"
   },
   "why": {
     "kicker": "Why TACT",
     "title": "What changes for you when you work with us"
+  },
+  "faq": {
+    "kicker": "Common questions",
+    "title": "Before you send",
+    "q1": "Can I take just one service?",
+    "a1": "Yes. Take one service or combine several, depending on what your business needs.",
+    "q2": "What do I get from the diagnostic?",
+    "a2": "A 45-minute session where we listen and look at your numbers and how you work. You leave with a clear picture of the real problem and written priorities: what to fix first and what can wait. No financial commitment.",
+    "q3": "How do pricing and contracts work?",
+    "a3": "After the diagnostic you get a written proposal with scope, dates and price, and no work starts until you approve it. The shape depends on the service: a monthly retainer, a staged project, or a small pilot first.",
+    "q4": "Who owns the accounts and the code?",
+    "a4": "You do, from day one. Ad accounts, systems and code are all in your name.",
+    "q5": "Do you work with companies in the Gulf?",
+    "a5": "Yes. We work with companies in Egypt and the Gulf."
   },
   "form": {
     "kicker": "Start here",
@@ -63,35 +82,47 @@
     "service": "What do you need?",
     "serviceUnsure": "Not sure, help me choose",
     "problem": "Your problem, in one line",
-    "problemHint": "e.g. we spend on ads but orders stay low",
+    "problemHint": "e.g. lots of ads, few orders",
     "submit": "Send request",
     "sending": "Sending…",
     "ok": "Got it. We will get back to you on the number you gave.",
     "err": "Something is missing: add your name and number.",
     "or": "Or email us at",
-    "privacy": "Your details are only used to reply to you."
+    "privacy": "Your details are only used to reply to you.",
+    "phoneHint": "Include the country code, e.g. +20 or +966",
+    "nextTitle": "After you send",
+    "next1": "We read your problem and call you on the number you gave.",
+    "next2": "We agree a time for the 45-minute diagnostic.",
+    "next3": "You get written priorities, then you decide.",
+    "okNext": "We will contact you on the number you gave. Want to add something? Message us on WhatsApp.",
+    "okWa": "Message us on WhatsApp"
   },
   "journey": {
     "eyebrow": "Your journey",
     "title": "From “I have a problem” to “I have a system that works”",
     "lead": "This page shows exactly what you go through: what you get at each stage, the problems we solve, and what the team can do.",
-    "s1k": "1 · Your situation",
+    "s1k": "Your situation",
     "s1t": "Where are you right now?",
-    "s1l": "Pick the line closest to your situation and we will take you to the problems we solve for it.",
-    "s2k": "2 · The stages",
+    "s1l": "Pick the line closest to your situation and the page will show the problems we solve for it.",
+    "s2k": "The stages",
     "s2t": "What you get at each stage",
     "get": "You get",
     "doing": "We do",
     "you": "We need from you",
     "decision": "Your decision",
-    "s3k": "3 · The problems",
+    "s3k": "The problems",
     "s3t": "Problems we solve, service by service",
     "s3l": "If your problem is on this list, you are in the right place.",
-    "s4k": "4 · The team",
+    "s4k": "The team",
     "s4t": "What the team can do",
     "s4l": "One team covers management, marketing and technology, so you do not juggle several agencies.",
     "how": "How we work",
-    "s5k": "5 · Next step"
+    "s5k": "Next step",
+    "pickHint": "Tap your situation and the page shows your problems and the services that solve them",
+    "showAll": "Show all services",
+    "afterK": "Next step",
+    "afterT": "What happens after you send",
+    "chosen": "You chose:"
   },
   "svcPage": {
     "eyebrow": "Services",
@@ -102,7 +133,8 @@
     "shape": "Engagement",
     "journey": "Your journey for this service",
     "ctaTitle": "Not sure which service to start with?",
-    "ctaLead": "Tell us the problem. The diagnostic decides."
+    "ctaLead": "Tell us the problem. The diagnostic decides.",
+    "start": "Start with this"
   },
   "sticky": {
     "cta": "Book a diagnostic"
