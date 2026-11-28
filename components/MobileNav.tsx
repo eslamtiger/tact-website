@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 type Item = { href: string; label: string };
 
@@ -12,7 +13,8 @@ export function MobileNav({
   langLabel,
   cta,
   openLabel,
-  closeLabel
+  closeLabel,
+  whatsapp
 }: {
   items: Item[];
   langHref: string;
@@ -20,6 +22,8 @@ export function MobileNav({
   cta: Item;
   openLabel: string;
   closeLabel: string;
+  /** Only passed when a real WhatsApp number exists. */
+  whatsapp?: Item;
 }) {
   const [open, setOpen] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
@@ -88,6 +92,12 @@ export function MobileNav({
         <a className="btn primary block" href={cta.href} onClick={() => setOpen(false)}>
           {cta.label}
         </a>
+        {whatsapp ? (
+          <a className="btn wa block" href={whatsapp.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+            <WhatsAppIcon />
+            {whatsapp.label}
+          </a>
+        ) : null}
       </div>
     </>
   );

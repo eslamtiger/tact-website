@@ -1,12 +1,16 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@/lib/routing';
+import { getSettings } from '@/lib/content';
+import { waHref, waNumber } from '@/lib/contact';
 import { MobileNav } from './MobileNav';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export type NavKey = 'home' | 'services' | 'journey';
 
-export function Header({ locale, current }: { locale: Locale; current?: NavKey }) {
+export function Header({ locale, current, whatsapp }: { locale: Locale; current?: NavKey; whatsapp?: string }) {
   const t = useTranslations('nav');
+  const wa = waNumber(whatsapp ?? getSettings().whatsapp);
   const other: Locale = locale === 'ar' ? 'en' : 'ar';
   const otherPath = current && current !== 'home' ? `/${other}/${current}` : `/${other}`;
 
@@ -35,6 +39,11 @@ export function Header({ locale, current }: { locale: Locale; current?: NavKey }
           {t('switchShort')}
         </Link>
         <a className="btn primary sm head-cta" href="#contact">{t('cta')}</a>
+        {wa ? (
+          <a className="head-wa" href={waHref(wa)} target="_blank" rel="noopener noreferrer" aria-label={t('whatsapp')}>
+            <WhatsAppIcon size={22} />
+          </a>
+        ) : null}
         <MobileNav
           items={[{ href: `/${locale}`, label: t('home') }, ...items.map(({ href, label }) => ({ href, label }))]}
           langHref={otherPath}
@@ -42,6 +51,7 @@ export function Header({ locale, current }: { locale: Locale; current?: NavKey }
           cta={{ href: '#contact', label: t('cta') }}
           openLabel={t('menu')}
           closeLabel={t('close')}
+          whatsapp={wa ? { href: waHref(wa), label: t('whatsapp') } : undefined}
         />
       </div>
     </header>

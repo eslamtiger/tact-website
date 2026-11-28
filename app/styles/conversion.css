@@ -1,1 +1,65 @@
-/* conversion styles — owned by W5 (v4). */
+/* conversion styles — owned by W5 (v4): lead form, contact section, sticky bar, header/drawer WhatsApp, footer.
+   Logical properties only. WhatsApp elements exist only when a real number is set. */
+
+/* ---------- form fields ---------- */
+.field > label{font-size:var(--fs-sm);font-weight:600}
+.field textarea{
+  font:inherit;font-size:16px;line-height:1.6;min-height:96px;padding:var(--s3) var(--s4);
+  border:1px solid var(--line-2);border-radius:var(--r-sm);background:var(--paper);color:var(--ink);
+  width:100%;resize:vertical;display:block;
+}
+.field textarea:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--teal)}
+/* placeholder: #6A6459 on --paper = 5.4:1 (the old #7A7366 was 4.27:1) */
+.field :is(input,textarea)::placeholder{color:#6A6459;opacity:1}
+.field [aria-invalid="true"]{border-color:#A8261C;border-width:2px}
+.field-hint{font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
+.field-err{font-size:var(--fs-sm);font-weight:600;color:#A8261C;line-height:1.5}
+.lead-need{font-size:var(--fs-sm);color:var(--teal);background:var(--teal-soft);border-radius:var(--r-sm);padding:var(--s2) var(--s3);width:fit-content;max-width:100%}
+.lead-need b{font-weight:700}
+.lead-form .btn.primary{min-height:52px}
+
+/* ---------- contact section (start column) ---------- */
+.contact-next{margin-block-start:var(--s6)}
+.contact-next > h3{color:var(--on-dark);font-size:var(--fs-h3);margin-block-end:var(--s4)}
+.contact-next .step-list{gap:var(--s4)}
+.contact-next .step-list > li > p{padding-block-start:4px}
+.contact-wa{margin-block-start:var(--s6)}
+.contact-wa .btn{max-width:100%}
+.contact .btn.wa svg,.lead-ok .btn.wa svg,.sticky-cta .btn.wa svg,.drawer .btn.wa svg{flex:none}
+
+/* ---------- success state ---------- */
+.lead-ok{flex-direction:column;align-items:stretch;gap:var(--s5)}
+.lead-ok:focus{outline:none}
+.lead-ok:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.lead-ok-head{display:flex;gap:var(--s4);align-items:center;font-weight:600;font-size:var(--fs-lead)}
+.lead-ok-next > h3{font-size:var(--fs-h3);margin-block-end:var(--s4);color:var(--ink)}
+/* the dark-section step-list colours in site.css must not apply on the white success card */
+.contact .lead-ok .step-list > li::before{background:var(--teal);color:#fff}
+.contact .lead-ok .step-list p{color:var(--text-2)}
+.lead-ok-wa{display:grid;gap:var(--s3);justify-items:start;border-block-start:1px solid var(--line);padding-block-start:var(--s5)}
+.lead-ok-wa p{font-size:var(--fs-sm);color:var(--text-2)}
+
+/* ---------- header WhatsApp icon (under 640px only) ---------- */
+.head-wa{display:none;place-items:center;width:var(--tap);height:var(--tap);flex:none;border-radius:var(--r-sm);background:var(--wa);color:#fff}
+.head-wa:hover{filter:brightness(.92)}
+@media (max-width:640px){
+  .head-wa{display:inline-grid;margin-inline-start:auto}
+  .head-wa + .menubtn{margin-inline-start:0}
+}
+.drawer .btn.wa{margin-block-start:calc(-1 * var(--s3))}
+
+/* ---------- mobile sticky bar ---------- */
+@media (max-width:760px){
+  .sticky-cta{
+    min-height:56px;align-items:center;gap:var(--s3);
+    padding:var(--s2) var(--gutter) calc(var(--s2) + env(safe-area-inset-bottom));
+    transition:transform .2s ease,visibility 0s linear 0s;
+  }
+  .sticky-cta .btn{min-height:48px;padding-block:var(--s2)}
+  .sticky-cta .btn.primary{flex:1.4}
+  body{padding-block-end:calc(64px + env(safe-area-inset-bottom))}
+  /* With JS the bar starts hidden and StickyCtaBar adds .is-on; without JS (scripting: none) it stays visible. */
+  @media (scripting:enabled){
+    .sticky-cta:not(.is-on){transform:translateY(110%);visibility:hidden;transition:transform .2s ease,visibility 0s linear .2s}
+  }
+}
