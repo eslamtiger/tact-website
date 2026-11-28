@@ -4,7 +4,7 @@ import { Footer } from '@/components/Footer';
 import { ServiceGrid } from '@/components/ServiceGrid';
 import { Collage } from '@/components/Collage';
 import { Funnel } from '@/components/Funnel';
-import { projects } from '@/lib/services';
+import { getProjects, getSettings } from '@/lib/content';
 import type { Locale } from '@/lib/routing';
 
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -85,10 +85,16 @@ const dotOrder = ['t', 'a', 'i', 'c'] as const;
 function HomeView({ locale }: { locale: Locale }) {
   const t = useTranslations();
   const f = funnelCopy[locale];
+  const settings = getSettings();
+  const projects = getProjects().map((p) => ({
+    id: p.id,
+    title: locale === 'ar' ? p.title_ar : p.title_en,
+    summary: locale === 'ar' ? p.summary_ar : p.summary_en
+  }));
 
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} whatsapp={settings.whatsapp} />
 
       <section className="hero">
         <div className="wrap">
@@ -121,7 +127,7 @@ function HomeView({ locale }: { locale: Locale }) {
             {projects.map((p, i) => (
               <span className="chip" key={p.id}>
                 <i className={`dot ${dotOrder[i % dotOrder.length]}`} />
-                {p.title[locale]}
+                {p.title}
                 <span>{t('proof.status')}</span>
               </span>
             ))}
@@ -195,8 +201,8 @@ function HomeView({ locale }: { locale: Locale }) {
             {projects.map((p) => (
               <article key={p.id}>
                 <span className="badge">⏳ {t('proof.status')}</span>
-                <h3>{p.title[locale]}</h3>
-                <p>{p.summary[locale]}</p>
+                <h3>{p.title}</h3>
+                <p>{p.summary}</p>
               </article>
             ))}
           </div>
@@ -232,7 +238,7 @@ function HomeView({ locale }: { locale: Locale }) {
             <h2>{t('cta.title')}</h2>
             <p>{t('cta.lead')}</p>
           </div>
-          <a className="btn primary" href="mailto:hello@tact.example">{t('cta.button')} ↗</a>
+          <a className="btn primary" href={`mailto:${settings.contact_email}`}>{t('cta.button')} ↗</a>
         </div>
       </div>
 
