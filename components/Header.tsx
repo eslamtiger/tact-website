@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@/lib/routing';
 
-export function Header({ locale, whatsapp }: { locale: Locale; whatsapp?: string }) {
+export function Header({ locale, whatsapp, showBlog }: { locale: Locale; whatsapp?: string; showBlog?: boolean }) {
   const t = useTranslations('nav');
   const other: Locale = locale === 'ar' ? 'en' : 'ar';
 
@@ -19,6 +19,7 @@ export function Header({ locale, whatsapp }: { locale: Locale; whatsapp?: string
           <Link href={`/${locale}#work`}>{t('work')}</Link>
           <Link href={`/${locale}#why`}>{t('why')}</Link>
           <Link href={`/${locale}/services`}>{t('allServices')}</Link>
+          {showBlog ? <Link href={`/${locale}/blog`}>{t('blog')}</Link> : null}
         </nav>
         <Link className="lang" href={`/${other}`}>{t('switch')}</Link>
         <a className="btn wa sm" href={whatsapp ? `https://wa.me/${whatsapp}` : `/${locale}#contact`}>{t('whatsapp')}</a>

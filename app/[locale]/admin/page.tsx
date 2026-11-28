@@ -16,10 +16,10 @@ export default async function AdminPage({
   searchParams
 }: {
   params: Promise<{ locale: Locale }>;
-  searchParams: Promise<{ error?: string }>;
+  searchParams: Promise<{ error?: string; edit?: string }>;
 }) {
   const { locale } = await params;
-  const { error } = await searchParams;
+  const { error, edit } = await searchParams;
   const authed = await isAdmin();
   const enabled = process.env.ENABLE_ADMIN === 'true';
 
@@ -51,6 +51,7 @@ export default async function AdminPage({
   const settings = getSettings();
   const projects = getProjects(false);
   const posts = getPosts(false);
+  const editing = edit ? projects.find((p) => p.id === edit) : undefined;
   const links = getLinks('nav');
   const videos = getVideos('home');
 
@@ -77,6 +78,7 @@ export default async function AdminPage({
                 <td>{p.status}</td>
                 <td>{p.visible ? 'نعم' : 'لا'}</td>
                 <td className="adm-actions">
+                  <Link className="btn ghost sm" href={`?edit=${p.id}`}>تعديل</Link>
                   <form action={toggleProjectAction}><input type="hidden" name="id" value={p.id} /><button className="btn ghost sm" type="submit">إظهار/إخفاء</button></form>
                   <form action={deleteProjectAction}><input type="hidden" name="id" value={p.id} /><button className="btn ghost sm" type="submit">حذف</button></form>
                 </td>
@@ -85,17 +87,21 @@ export default async function AdminPage({
           </tbody>
         </table>
 
-        <h3>إضافة مشروع</h3>
-        <form action={saveProjectAction} className="adm-form">
-          <input name="title_ar" placeholder="العنوان بالعربي" required />
-          <input name="title_en" placeholder="Title (English)" required />
-          <textarea name="summary_ar" placeholder="الوصف بالعربي" rows={2} />
-          <textarea name="summary_en" placeholder="Summary (English)" rows={2} />
-          <input name="status" placeholder="in-progress" defaultValue="in-progress" />
-          <input name="image" placeholder="/uploads/example.jpg" />
-          <input name="sort" type="number" defaultValue={10} />
-          <label className="adm-check"><input type="checkbox" name="visible" defaultChecked /> ظاهر على الموقع</label>
-          <button className="btn primary" type="submit">حفظ المشروع</button>
+        <h3>{editing ? `تعديل: ${editing.title_ar}` : 'إضافة مشروع'}</h3>
+        <form action={saveProjectAction} className="adm-form" key={editing ? editing.id : 'new'}>
+          {editing ? <input type="hidden" name="id" value={editing.id} /> : null}
+          <input name="title_ar" placeholder="العنوان بالعربي" required defaultValue={editing ? editing.title_ar : ''} />
+          <input name="title_en" placeholder="Title (English)" required defaultValue={editing ? editing.title_en : ''} />
+          <textarea name="summary_ar" placeholder="الوصف بالعربي" rows={2} defaultValue={editing ? editing.summary_ar : ''} />
+          <textarea name="summary_en" placeholder="Summary (English)" rows={2} defaultValue={editing ? editing.summary_en : ''} />
+          <input name="status" placeholder="in-progress" defaultValue={editing ? editing.status : 'in-progress'} />
+          <input name="image" placeholder="/uploads/example.jpg" defaultValue={editing ? editing.image : ''} />
+          <input name="sort" type="number" defaultValue={editing ? editing.sort : 10} />
+          <label className="adm-check"><input type="checkbox" name="visible" defaultChecked={editing ? Boolean(editing.visible) : true} /> ظاهر على الموقع</label>
+          <div className="adm-actions">
+            <button className="btn primary" type="submit">{editing ? 'حفظ التعديل' : 'حفظ المشروع'}</button>
+            {editing ? <Link className="btn ghost sm" href=".">إلغاء</Link> : null}
+          </div>
         </form>
       </section>
 

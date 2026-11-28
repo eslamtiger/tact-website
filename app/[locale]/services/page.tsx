@@ -1,6 +1,7 @@
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { services } from '@/lib/services';
+import { getPosts } from '@/lib/content';
 import type { Locale } from '@/lib/routing';
 
 export const metadata = { title: 'الخدمات — Services' };
@@ -11,7 +12,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
 
   return (
     <>
-      <Header locale={locale} />
+      <Header locale={locale} showBlog={getPosts().length > 0} />
       <section className="svc-hero">
         <div className="wrap">
           <p className="eyebrow">🛠 {ar ? 'الخدمات' : 'Services'}</p>

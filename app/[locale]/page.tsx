@@ -4,7 +4,7 @@ import { Footer } from '@/components/Footer';
 import { ServiceGrid } from '@/components/ServiceGrid';
 import { Collage } from '@/components/Collage';
 import { Funnel } from '@/components/Funnel';
-import { getProjects, getSettings } from '@/lib/content';
+import { getProjects, getPosts, getSettings } from '@/lib/content';
 import type { Locale } from '@/lib/routing';
 
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -89,12 +89,14 @@ function HomeView({ locale }: { locale: Locale }) {
   const projects = getProjects().map((p) => ({
     id: p.id,
     title: locale === 'ar' ? p.title_ar : p.title_en,
-    summary: locale === 'ar' ? p.summary_ar : p.summary_en
+    summary: locale === 'ar' ? p.summary_ar : p.summary_en,
+    image: p.image
   }));
+  const hasBlog = getPosts().length > 0;
 
   return (
     <>
-      <Header locale={locale} whatsapp={settings.whatsapp} />
+      <Header locale={locale} whatsapp={settings.whatsapp} showBlog={hasBlog} />
 
       <section className="hero">
         <div className="wrap">
@@ -200,6 +202,10 @@ function HomeView({ locale }: { locale: Locale }) {
           <div className="work">
             {projects.map((p) => (
               <article key={p.id}>
+                {p.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img className="work-img" src={p.image} alt="" />
+                ) : null}
                 <span className="badge">⏳ {t('proof.status')}</span>
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
