@@ -1,29 +1,48 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { Locale } from '@/lib/routing';
+import { MobileNav } from './MobileNav';
 
-export function Header({ locale, whatsapp }: { locale: Locale; whatsapp?: string }) {
+export type NavKey = 'home' | 'services' | 'journey';
+
+export function Header({ locale, current }: { locale: Locale; current?: NavKey }) {
   const t = useTranslations('nav');
   const other: Locale = locale === 'ar' ? 'en' : 'ar';
+  const otherPath = current && current !== 'home' ? `/${other}/${current}` : `/${other}`;
+
+  const items = [
+    { key: 'services', href: `/${locale}/services`, label: t('services') },
+    { key: 'journey', href: `/${locale}/journey`, label: t('journey') },
+    { key: 'work', href: `/${locale}#work`, label: t('work') }
+  ];
 
   return (
     <header className="top">
+      <a className="skip" href="#main">{t('skip')}</a>
       <div className="wrap">
-        <Link className="brand" href={`/${locale}`}>
+        <Link className="brand" href={`/${locale}`} aria-label="TACT">
           <span className="wordmark">TACT<b>.</b></span>
           <small>{locale === 'ar' ? 'شريك النمو التشغيلي' : 'Operational growth partner'}</small>
         </Link>
-        <nav className="main">
-          <Link href={`/${locale}#services`}>{t('services')}</Link>
-          <Link href={`/${locale}#how`}>{t('method')}</Link>
-          <Link href={`/${locale}#work`}>{t('work')}</Link>
-          <Link href={`/${locale}#why`}>{t('why')}</Link>
-          <Link href={`/${locale}/services`}>{t('allServices')}</Link>
+        <nav className="main" aria-label={locale === 'ar' ? 'التنقل الرئيسي' : 'Main navigation'}>
+          {items.map((it) => (
+            <Link key={it.key} href={it.href} aria-current={current === it.key ? 'page' : undefined}>
+              {it.label}
+            </Link>
+          ))}
         </nav>
-        <Link className="lang" href={`/${other}`}>{t('switch')}</Link>
-        <a className="btn wa sm" href={whatsapp ? `https://wa.me/${whatsapp}` : `/${locale}#contact`}>{t('whatsapp')}</a>
-        <Link className="btn primary sm" href={`/${locale}#contact`}>{t('cta')}</Link>
-        <button className="menubtn" type="button" aria-label={t('menu')}>☰</button>
+        <Link className="lang" href={otherPath} lang={other} hrefLang={other}>
+          {t('switchShort')}
+        </Link>
+        <a className="btn primary sm head-cta" href="#contact">{t('cta')}</a>
+        <MobileNav
+          items={[{ href: `/${locale}`, label: t('home') }, ...items.map(({ href, label }) => ({ href, label }))]}
+          langHref={otherPath}
+          langLabel={t('switch')}
+          cta={{ href: '#contact', label: t('cta') }}
+          openLabel={t('menu')}
+          closeLabel={t('close')}
+        />
       </div>
     </header>
   );

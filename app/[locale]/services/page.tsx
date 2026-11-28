@@ -1,70 +1,95 @@
+import Link from 'next/link';
+import { useTranslations } from 'next-intl';
+import { setRequestLocale } from 'next-intl/server';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { services } from '@/lib/services';
-import type { Locale } from '@/lib/routing';
+import { ContactSection } from '@/components/ContactSection';
+import { StickyCta } from '@/components/StickyCta';
+import { ServiceIcon } from '@/components/ServiceIcon';
+import { getSettings } from '@/lib/content';
+import { needs, servicesByNeed } from '@/lib/services';
+import { pageMetadata } from '@/lib/meta';
+import { notFound } from 'next/navigation';
+import { routing, type Locale } from '@/lib/routing';
 
-export const metadata = { title: 'الخدمات — Services' };
+export async function generateMetadata({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params;
+  return pageMetadata(locale, 'services');
+}
 
 export default async function ServicesPage({ params }: { params: Promise<{ locale: Locale }> }) {
   const { locale } = await params;
-  const ar = locale === 'ar';
+  if (!routing.locales.includes(locale)) notFound();
+  setRequestLocale(locale);
+  return <ServicesView locale={locale} />;
+}
+
+function ServicesView({ locale }: { locale: Locale }) {
+  const t = useTranslations();
+  const s = (k: string) => t(`svcPage.${k}`);
+  const settings = getSettings();
 
   return (
     <>
-      <Header locale={locale} />
-      <section className="svc-hero">
-        <div className="wrap">
-          <p className="eyebrow">🛠 {ar ? 'الخدمات' : 'Services'}</p>
-          <h1>{ar ? 'خدمات تُطلب حسب الحاجة، بنطاق مكتوب' : 'Services, on demand, with a written scope'}</h1>
-          <p className="lead">
-            {ar
-              ? 'ست خدمات أساسية. تقدر تاخد واحدة، أو تجمعهم في برنامج واحد. كل خدمة ليها مخرج واضح وسعر معلن قبل البدء.'
-              : 'Six core services. Take one, or combine them into a single programme. Each has a clear output and a price agreed before we start.'}
-          </p>
-        </div>
-      </section>
+      <Header locale={locale} current="services" />
+      <main id="main">
+        <section className="page-hero">
+          <div className="wrap">
+            <p className="eyebrow">{s('eyebrow')}</p>
+            <h1>{s('title')}</h1>
+            <p className="lead">{s('lead')}</p>
+          </div>
+        </section>
 
-      <section style={{ paddingTop: 14 }}>
-        <div className="wrap">
-          <div className="svc-list">
-            {services.map((s) => (
-              <article className="svc" id={s.id} key={s.id}>
-                <div className="n">{s.index}</div>
+        {needs.map((n, gi) => (
+          <section className={gi % 2 === 0 ? 'band svc-group' : 'svc-group'} key={n.id} aria-labelledby={`g-${n.id}`}>
+            <div className="wrap">
+              <div className="sec-head">
                 <div>
-                  <h3>{s.title[locale]}</h3>
-                  <p>{s.summary[locale]}</p>
-                  <ul>
-                    {s.deliverables[locale].map((d) => (
-                      <li key={d}>{d}</li>
-                    ))}
-                  </ul>
+                  <p className="kicker">{n.title[locale]}</p>
+                  <h2 id={`g-${n.id}`}>{n.question[locale]}</h2>
                 </div>
-                <div className="meta">
-                  <b>{ar ? 'الشكل' : 'Shape'}</b>
-                  {s.shape[locale]}
-                  <b style={{ marginTop: 10 }}>{s.extra[locale].label}</b>
-                  {s.extra[locale].value}
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+              </div>
+              <div className="svc-list">
+                {servicesByNeed(n.id).map((sv) => (
+                  <article className="svc" id={sv.id} key={sv.id}>
+                    <div className="svc-main">
+                      <div className="svc-title">
+                        <ServiceIcon id={sv.id} />
+                        <h3>{sv.title[locale]}</h3>
+                      </div>
+                      <dl>
+                        <dt>{t('pick.problem')}</dt>
+                        <dd>{sv.problem[locale]}</dd>
+                        <dt>{t('pick.get')}</dt>
+                        <dd>{sv.outcome[locale]}</dd>
+                      </dl>
+                    </div>
+                    <div className="svc-side">
+                      <h4>{s('deliverables')}</h4>
+                      <ul>
+                        {sv.deliverables[locale].map((d) => (
+                          <li key={d}>{d}</li>
+                        ))}
+                      </ul>
+                      <h4>{s('shape')}</h4>
+                      <p>{sv.shape[locale]}</p>
+                      <Link className="more" href={`/${locale}/journey#p-${sv.id}`}>
+                        {s('journey')}
+                        <span className="arrow" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
 
-      <div className="cta" id="contact">
-        <span className="shape s1" />
-        <span className="shape s2" />
-        <span className="shape s3" />
-        <div className="wrap">
-          <div>
-            <h2>{ar ? 'مش عارف تبدأ بأي خدمة؟' : 'Not sure which service to start with?'}</h2>
-            <p>{ar ? 'التشخيص هو اللي بيحدد. 45 دقيقة، ومخرج مكتوب، بدون التزام.' : 'The diagnostic decides. 45 minutes, a written output, no commitment.'}</p>
-          </div>
-          <a className="btn primary" href="mailto:hello@tact.example">{ar ? 'اطلب تشخيص' : 'Request a diagnostic'} ↗</a>
-        </div>
-      </div>
-
-      <Footer locale={locale} />
+        <ContactSection locale={locale} email={settings.contact_email} title={s('ctaTitle')} lead={s('ctaLead')} />
+      </main>
+      <Footer locale={locale} email={settings.contact_email} />
+      <StickyCta whatsapp={settings.whatsapp} />
     </>
   );
 }
