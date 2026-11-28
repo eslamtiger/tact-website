@@ -56,15 +56,15 @@ function migrate(d: DatabaseSync) {
     );
     const seed: [string, string, string, string, string, number][] = [
       ['maarej', 'معارج — منصة تعليمية', 'Maarej — education platform',
-        'بناء منصة للسنتر التعليمي: صفحات، إدارة محتوى، وتشغيل للمدرسين. المشروع في مرحلة البناء.',
-        'Platform for a learning centre: pages, content management and teacher operations. Still in build.', 1],
+        'منصة للسنتر التعليمي: صفحات، إدارة محتوى، وتشغيل للمدرسين. لسه شغالين عليها.',
+        'A platform for a learning centre: pages, content management and teacher operations. Still in progress.', 1],
       ['math-quest', 'Math Quest — لعبة تعليمية للرياضيات', 'Math Quest — a maths learning game',
-        'لعبة تعليمية للرياضيات على المنهج المصري، بنبنيها ونختبرها في TACT. المشروع قيد التنفيذ.',
-        'A maths learning game built on the Egyptian curriculum, engineered and tested by TACT. Still in progress.', 2],
+        'لعبة تعليمية للرياضيات على المنهج المصري، بنبنيها ونختبرها عندنا. لسه شغالين عليها.',
+        'A maths learning game for the Egyptian curriculum, built and tested in-house. Still in progress.', 2],
       ['rawnaq', 'رونق — أنظمة مبيعات', 'Rawnaq — sales systems',
-        'أنظمة مبيعات ومتابعة للعملاء. المشروع قيد التنفيذ.', 'Sales and customer follow-up systems. Still in progress.', 3],
+        'أنظمة مبيعات ومتابعة للعملاء. لسه شغالين عليها.', 'Sales and customer follow-up systems. Still in progress.', 3],
       ['el-deeb', 'صيدليات الديب — تسويق', 'El-Deeb Pharmacies — marketing',
-        'تسويق ومحتوى لسلسلة صيدليات. المشروع قيد التنفيذ.', 'Marketing and content for a pharmacy chain. Still in progress.', 4]
+        'تسويق ومحتوى لسلسلة صيدليات. لسه شغالين عليه.', 'Marketing and content for a pharmacy chain. Still in progress.', 4]
     ];
     for (const [id, ta, te, sa, se, sort] of seed) ins.run(id, ta, te, sa, se, 'in-progress', 1, sort);
   }
