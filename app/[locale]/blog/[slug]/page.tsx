@@ -22,32 +22,31 @@ export default async function BlogPost({
 
   return (
     <>
+      <a className="skip" href="#main">{ar ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
       <Header locale={locale} whatsapp={settings.whatsapp} showBlog />
-      <section className="svc-hero">
-        <div className="wrap">
-          <p className="eyebrow">📝 {new Date(post.created_at).toLocaleDateString(ar ? 'ar-EG' : 'en-GB')}</p>
-          <h1>{title}</h1>
-        </div>
-      </section>
-      <section style={{ paddingTop: 0 }}>
-        <div className="wrap" style={{ maxWidth: 760 }}>
-          {post.cover ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={post.cover} alt="" style={{ width: '100%', borderRadius: 20, marginBottom: 24 }} />
-          ) : null}
-          {body.split(/\n{2,}/).map((para, i) => (
-            <p key={i} className="lead" style={{ maxWidth: 'none' }}>
-              {para}
-            </p>
-          ))}
-          <p style={{ marginTop: 32 }}>
-            <Link className="btn ghost sm" href={`/${locale}/blog`}>
+      <main id="main">
+        <section className="svc-hero">
+          <div className="wrap">
+            <p className="hero-meta">{new Date(post.created_at).toLocaleDateString(ar ? 'ar-EG' : 'en-GB')}</p>
+            <h1>{title}</h1>
+          </div>
+        </section>
+        <article className="wrap">
+          <div className="post-body">
+            {post.cover ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img className="post-cover" src={post.cover} alt="" />
+            ) : null}
+            {body.split(/\n{2,}/).map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+            <Link className="btn quiet sm" href={`/${locale}/blog`}>
               {ar ? 'كل المقالات' : 'All posts'}
             </Link>
-          </p>
-        </div>
-      </section>
-      <Footer locale={locale} />
+          </div>
+        </article>
+      </main>
+      <Footer locale={locale} email={settings.contact_email} />
     </>
   );
 }

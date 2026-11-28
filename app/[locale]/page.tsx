@@ -2,7 +2,8 @@ import { useTranslations } from 'next-intl';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ServiceGrid } from '@/components/ServiceGrid';
-import { Collage } from '@/components/Collage';
+import { SystemLoop } from '@/components/SystemLoop';
+import { Icon } from '@/components/Icon';
 import { Funnel } from '@/components/Funnel';
 import { getProjects, getPosts, getSettings } from '@/lib/content';
 import type { Locale } from '@/lib/routing';
@@ -13,18 +14,8 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
 }
 
 const tags = {
-  ar: [
-    ['مصر أولًا', 't'],
-    ['الخليج بعدها', 'a'],
-    ['6 خدمات', 'i'],
-    ['عربي + إنجليزي', 'c']
-  ],
-  en: [
-    ['Egypt first', 't'],
-    ['Then the Gulf', 'a'],
-    ['6 services', 'i'],
-    ['Arabic + English', 'c']
-  ]
+  ar: ['مصر أولًا', 'الخليج بعدها', '6 خدمات', 'عربي + إنجليزي'],
+  en: ['Egypt first', 'Then the Gulf', '6 services', 'Arabic + English']
 } as const;
 
 const steps = {
@@ -69,18 +60,18 @@ const funnelCopy = {
 
 const why = {
   ar: [
-    ['⚙️', 'إدارة ونمو وتقنية', 'معظم الوكالات بتبيع تسويق. إحنا بنربط التسويق بالمبيعات والعمليات والأنظمة.'],
-    ['✅', 'تنفيذ مش توصيات', 'بنقف معاك لحد ما النظام يشتغل. التقرير هو بداية الشغل، مش نهايته.'],
-    ['💬', 'وضوح في النطاق والسعر', 'العرض مكتوب: إيه اللي داخل، إيه اللي خارج، وإزاي هنقيسه.']
+    ['إدارة ونمو وتقنية', 'معظم الوكالات بتبيع تسويق. إحنا بنربط التسويق بالمبيعات والعمليات والأنظمة.'],
+    ['تنفيذ مش توصيات', 'بنقف معاك لحد ما النظام يشتغل. التقرير هو بداية الشغل، مش نهايته.'],
+    ['وضوح في النطاق والسعر', 'العرض مكتوب: إيه اللي داخل، إيه اللي خارج، وإزاي هنقيسه.']
   ],
   en: [
-    ['⚙️', 'Management, marketing, technology', 'Most agencies sell marketing. We connect marketing to sales, operations and systems.'],
-    ['✅', 'Execution, not recommendations', 'We stay until the system runs. The report is the start of the work, not the end.'],
-    ['💬', 'Clear scope and price', 'A written proposal: what is in, what is out, and how we measure it.']
+    ['Management, marketing, technology', 'Most agencies sell marketing. We connect marketing to sales, operations and systems.'],
+    ['Execution, not recommendations', 'We stay until the system runs. The report is the start of the work, not the end.'],
+    ['Clear scope and price', 'A written proposal: what is in, what is out, and how we measure it.']
   ]
 } as const;
 
-const dotOrder = ['t', 'a', 'i', 'c'] as const;
+const whyIcons = ['gears', 'check', 'scope'] as const;
 
 function HomeView({ locale }: { locale: Locale }) {
   const t = useTranslations();
@@ -96,159 +87,153 @@ function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <a className="skip" href="#main">{locale === 'ar' ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
       <Header locale={locale} whatsapp={settings.whatsapp} showBlog={hasBlog} />
 
-      <section className="hero">
-        <div className="wrap">
-          <div>
-            <p className="eyebrow">🧭 {t('hero.eyebrow')}</p>
-            <h1>{t('hero.title')}</h1>
-            <p className="lead">{t('hero.lead')}</p>
-            <div className="actions">
-              <a className="btn primary" href="#contact">{t('hero.primary')} ⏱</a>
-              <a className="btn ghost" href="#services">{t('hero.secondary')}</a>
-            </div>
-            <p className="note">{t('hero.note')}</p>
-            <div className="tags">
-              {tags[locale].map(([label, tone]) => (
-                <span className="tagpill" key={label}>
-                  <i className={`dot ${tone}`} />
-                  {label}
-                </span>
-              ))}
-            </div>
-          </div>
-          <Collage locale={locale} />
-        </div>
-      </section>
-
-      <div className="proof">
-        <div className="wrap">
-          <span className="lab">📂 {t('proof.label')}</span>
-          <div className="chips">
-            {projects.map((p, i) => (
-              <span className="chip" key={p.id}>
-                <i className={`dot ${dotOrder[i % dotOrder.length]}`} />
-                {p.title}
-                <span>{t('proof.status')}</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <section id="services">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <p className="kicker">🛠 {t('services.kicker')}</p>
-              <h2>{t('services.title')}</h2>
-              <p>{t('services.lead')}</p>
-            </div>
-            <a className="btn ghost sm" href={`/${locale}/services`}>{t('nav.allServices')}</a>
-          </div>
-          <ServiceGrid locale={locale} />
-        </div>
-      </section>
-
-      <section id="how" className="band">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <p className="kicker">🔁 {t('method.kicker')}</p>
-              <h2>{t('method.title')}</h2>
-              <p>{t('method.lead')}</p>
-            </div>
-          </div>
-          <div className="steps">
-            {steps[locale].map(([n, title, body]) => (
-              <div className="step" key={n}>
-                <b className="b">{n}</b>
-                <h4>{title}</h4>
-                <p>{body}</p>
+      <main id="main">
+        <section className="hero">
+          <div className="wrap">
+            <div className="hero-copy">
+              <p className="hero-meta">{t('hero.eyebrow')}</p>
+              <h1>{t('hero.title')}</h1>
+              <p className="lead">{t('hero.lead')}</p>
+              <div className="actions">
+                <a className="btn primary" href="#contact">{t('hero.primary')}</a>
+                <a className="btn quiet" href="#services">{t('hero.secondary')}</a>
               </div>
-            ))}
+              <p className="note">{t('hero.note')}</p>
+              <ul className="facts">
+                {tags[locale].map((label) => (
+                  <li key={label}>{label}</li>
+                ))}
+              </ul>
+            </div>
+            <SystemLoop locale={locale} />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section id="funnel">
-        <div className="wrap funnel">
-          <div className="art">
-            <Funnel locale={locale} />
-          </div>
-          <div>
-            <p className="kicker">🎯 {f.kicker}</p>
-            <h2>{f.title}</h2>
-            <p>{f.lead}</p>
-            <ul>
-              {f.bullets.map((b) => (
-                <li key={b}>{b}</li>
+        <div className="proof">
+          <div className="wrap">
+            <h2 className="proof-lab">{t('proof.label')}</h2>
+            <ul className="chips">
+              {projects.map((p) => (
+                <li className="chip" key={p.id}>
+                  <bdi>{p.title}</bdi>
+                  <span>{t('proof.status')}</span>
+                </li>
               ))}
             </ul>
           </div>
         </div>
-      </section>
 
-      <section id="work">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <p className="kicker">🚩 {t('work.kicker')}</p>
-              <h2>{t('work.title')}</h2>
-              <p>{t('work.lead')}</p>
-            </div>
-          </div>
-          <div className="work">
-            {projects.map((p) => (
-              <article key={p.id}>
-                {p.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img className="work-img" src={p.image} alt="" />
-                ) : null}
-                <span className="badge">⏳ {t('proof.status')}</span>
-                <h3>{p.title}</h3>
-                <p>{p.summary}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="why" className="band">
-        <div className="wrap">
-          <div className="sec-head">
-            <div>
-              <p className="kicker">✨ {t('why.kicker')}</p>
-              <h2>{t('why.title')}</h2>
-            </div>
-          </div>
-          <div className="why">
-            {why[locale].map(([icon, title, body]) => (
-              <div key={title}>
-                <span className="emoji">{icon}</span>
-                <h4>{title}</h4>
-                <p>{body}</p>
+        <section id="services" className="sec">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <h2>{t('services.title')}</h2>
+                <p>{t('services.lead')}</p>
               </div>
-            ))}
+              <a className="btn quiet sm" href={`/${locale}/services`}>{t('nav.allServices')}</a>
+            </div>
+            <ServiceGrid locale={locale} />
           </div>
-        </div>
-      </section>
+        </section>
 
-      <div className="cta" id="contact">
-        <span className="shape s1" />
-        <span className="shape s2" />
-        <span className="shape s3" />
-        <div className="wrap">
-          <div>
-            <h2>{t('cta.title')}</h2>
-            <p>{t('cta.lead')}</p>
+        <section id="how" className="sec band">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <h2>{t('method.title')}</h2>
+                <p>{t('method.lead')}</p>
+              </div>
+            </div>
+            <ol className="steps">
+              {steps[locale].map(([n, title, body]) => (
+                <li className="step" key={n}>
+                  <span className="step-n">{n}</span>
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </li>
+              ))}
+            </ol>
           </div>
-          <a className="btn primary" href={`mailto:${settings.contact_email}`}>{t('cta.button')} ↗</a>
-        </div>
-      </div>
+        </section>
 
-      <Footer locale={locale} />
+        <section id="funnel" className="sec">
+          <div className="wrap funnel">
+            <div className="funnel-art">
+              <Funnel locale={locale} />
+            </div>
+            <div>
+              <h2>{f.title}</h2>
+              <p className="funnel-lead">{f.lead}</p>
+              <ul className="ticks">
+                {f.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="work" className="sec band">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <h2>{t('work.title')}</h2>
+                <p>{t('work.lead')}</p>
+              </div>
+            </div>
+            <ul className="work">
+              {projects.map((p) => (
+                <li key={p.id}>
+                  {p.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="work-img" src={p.image} alt="" />
+                  ) : null}
+                  <h3><bdi>{p.title}</bdi></h3>
+                  <p>{p.summary}</p>
+                  <span className="status">{t('proof.status')}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="why" className="sec">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <h2>{t('why.title')}</h2>
+              </div>
+            </div>
+            <ul className="why">
+              {why[locale].map(([title, body], i) => (
+                <li key={title}>
+                  <Icon name={whyIcons[i]} size={28} />
+                  <h3>{title}</h3>
+                  <p>{body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="cta" id="contact">
+          <div className="wrap">
+            <div>
+              <h2>{t('cta.title')}</h2>
+              <p>{t('cta.lead')}</p>
+            </div>
+            <a className="btn accent" href={`mailto:${settings.contact_email}`}>
+              <Icon name="mail" size={20} />
+              {t('cta.button')}
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <Footer locale={locale} email={settings.contact_email} />
     </>
   );
 }

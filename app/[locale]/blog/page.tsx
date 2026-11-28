@@ -15,38 +15,41 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
 
   return (
     <>
+      <a className="skip" href="#main">{ar ? 'تخطَّ إلى المحتوى' : 'Skip to content'}</a>
       <Header locale={locale} whatsapp={settings.whatsapp} showBlog />
-      <section className="svc-hero">
-        <div className="wrap">
-          <p className="eyebrow">📝 {ar ? 'المدونة' : 'Blog'}</p>
-          <h1>{ar ? 'ملاحظات من الشغل' : 'Notes from the work'}</h1>
-          <p className="lead">
-            {ar
-              ? 'بنكتب اللي بنتعلمه من المشاريع، بأرقام حقيقية ومن غير مبالغة.'
-              : 'What we learn on projects, with real numbers and no hype.'}
-          </p>
-        </div>
-      </section>
-      <section style={{ paddingTop: 14 }}>
-        <div className="wrap">
-          {posts.length === 0 ? (
-            <p className="lead">{ar ? 'مفيش مقالات منشورة لسه.' : 'No published posts yet.'}</p>
-          ) : (
-            <div className="work">
-              {posts.map((p) => (
-                <article key={p.id}>
-                  <span className="badge">📝 {new Date(p.created_at).toLocaleDateString(ar ? 'ar-EG' : 'en-GB')}</span>
-                  <h3>
-                    <Link href={`/${locale}/blog/${p.slug}`}>{ar ? p.title_ar : p.title_en || p.title_ar}</Link>
-                  </h3>
-                  <p>{(ar ? p.body_ar : p.body_en || p.body_ar).slice(0, 180)}…</p>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-      <Footer locale={locale} />
+      <main id="main">
+        <section className="svc-hero">
+          <div className="wrap">
+            <p className="hero-meta">{ar ? 'المدونة' : 'Blog'}</p>
+            <h1>{ar ? 'ملاحظات من الشغل' : 'Notes from the work'}</h1>
+            <p className="lead">
+              {ar
+                ? 'بنكتب اللي بنتعلمه من المشاريع، بأرقام حقيقية ومن غير مبالغة.'
+                : 'What we learn on projects, with real numbers and no hype.'}
+            </p>
+          </div>
+        </section>
+        <section className="svc-body">
+          <div className="wrap">
+            {posts.length === 0 ? (
+              <p className="empty">{ar ? 'مفيش مقالات منشورة لسه.' : 'No published posts yet.'}</p>
+            ) : (
+              <ul className="work">
+                {posts.map((p) => (
+                  <li key={p.id}>
+                    <span className="post-date">{new Date(p.created_at).toLocaleDateString(ar ? 'ar-EG' : 'en-GB')}</span>
+                    <h3>
+                      <Link href={`/${locale}/blog/${p.slug}`}>{ar ? p.title_ar : p.title_en || p.title_ar}</Link>
+                    </h3>
+                    <p>{(ar ? p.body_ar : p.body_en || p.body_ar).slice(0, 180)}…</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
+      </main>
+      <Footer locale={locale} email={settings.contact_email} />
     </>
   );
 }
