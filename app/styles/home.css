@@ -1,1 +1,131 @@
-/* home styles — owned by W3 (v4). */
+/* home styles — owned by W3 (v4). Logical properties only. */
+
+/* ---------- hero: copy + service index ---------- */
+.hero-grid{
+  grid-template-columns:1.1fr 1fr;
+  grid-template-areas:"copy index" "note index";
+  grid-template-rows:auto 1fr;
+  column-gap:var(--s8);row-gap:0;align-items:start;
+}
+.hero-copy{grid-area:copy}
+.hero-note{grid-area:note;margin-block-start:var(--s4)}
+.hero .svc-index{grid-area:index}
+.hero h1{max-width:none}
+.hero .lead{margin-block-end:var(--s5)}
+
+.svc-index{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r);
+  padding:var(--s5);display:grid;gap:var(--s4);
+}
+.svc-index-title{font-size:var(--fs-h3);line-height:1.4}
+.svc-index-group{display:grid;gap:var(--s2)}
+.svc-index-group + .svc-index-group{padding-block-start:var(--s4);border-block-start:1px solid var(--line)}
+.svc-index-need{font-size:var(--fs-label);font-weight:600;color:var(--teal);line-height:1.5}
+.svc-index .chip{font-size:15px}
+html[dir="rtl"] .svc-index .chip{font-size:var(--fs-sm)}
+
+@media (min-width:981px){
+  .hero{padding-block:var(--s7) var(--s8)}
+}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"copy" "index" "note";row-gap:var(--s5)}
+  .hero-note{margin-block-start:0}
+}
+@media (max-width:640px){
+  .hero{padding-block:var(--s5) var(--s6)}
+  .hero .eyebrow{margin-block-end:var(--s3)}
+  .hero h1{margin-block-end:var(--s4)}
+  .hero .lead{margin-block-end:var(--s4)}
+  /* the index sits right under the CTA, so the "pick what you need" ghost link is redundant here */
+  .hero-secondary{display:none}
+  .svc-index{padding:var(--s4);gap:var(--s3)}
+  .svc-index-group + .svc-index-group{padding-block-start:var(--s3)}
+  .svc-index .chip{padding-inline-end:var(--s3)}
+}
+
+/* ---------- service picker: light cards ---------- */
+.pcard-lite{gap:var(--s3)}
+.pcard-lite .pcard-top{gap:var(--s3)}
+.pcard-lite h4{font-size:var(--fs-h3);line-height:1.4}
+.pcard-problem{font-size:var(--fs-card);line-height:var(--lh-card);color:var(--text-2)}
+.pcard-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-block-start:auto;padding-block-start:var(--s2)}
+.pcard-lite:target{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal)}
+
+
+@media (max-width:760px){
+  .picker{gap:var(--s6)}
+  .need{gap:var(--s3)}
+  .need-head h3{font-size:var(--fs-h3)}
+  .need-head p{margin-block-start:var(--s1)}
+  .need-cards{gap:var(--s3)}
+  /* icon beside the text block: name and problem share one column */
+  .pcard-lite{display:grid;grid-template-columns:40px 1fr;column-gap:var(--s3);row-gap:var(--s1);padding:var(--s4)}
+  .pcard-lite .pcard-top{display:contents}
+  .pcard-lite .icon-tile{grid-row:1 / span 2}
+  .pcard-lite h4{grid-column:2;align-self:center}
+  .pcard-problem,.pcard-actions{grid-column:2}
+  .pcard-actions{padding-block-start:var(--s2)}
+}
+
+/* ---------- how we work: the one brand moment ---------- */
+#how.surface-brand .stage{border-color:transparent}
+#how.surface-brand .stage-dec{border-block-start-color:var(--line)}
+
+/* ---------- projects: tie each one to the service it proves ---------- */
+.work article{display:flex;flex-direction:column}
+.work h3{margin-block:0 var(--s2)}
+.work-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s1) var(--s4);margin-block-start:auto;padding-block-start:var(--s3);border-block-start:1px dashed var(--line-2)}
+.work article > p{margin-block-end:var(--s4)}
+.work .work-svc{display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--s2);font-size:var(--fs-sm);color:var(--muted)}
+.work-svc a{display:inline-flex;align-items:center;min-height:var(--tap);font-weight:600;color:var(--copper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.work-svc a:hover{color:var(--copper-dk)}
+
+/* ---------- FAQ ---------- */
+.faq-grid{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:var(--s7);align-items:start}
+.faq-head{margin-block-end:0}
+.faq-list{display:grid;border-block-start:1px solid var(--line-2)}
+.faq-item{border-block-end:1px solid var(--line-2)}
+.faq-item summary{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+  min-height:var(--tap);padding-block:var(--s4);cursor:pointer;list-style:none;
+  font-size:var(--fs-h3);font-weight:700;line-height:1.45;color:var(--ink);
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary:hover{color:var(--copper-dk)}
+.faq-item summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+.faq-chev{
+  flex:none;width:10px;height:10px;margin-inline-end:4px;
+  border-block-end:2px solid var(--copper);border-inline-end:2px solid var(--copper);
+  transform:translateY(-3px) rotate(45deg);transition:transform .2s ease;
+}
+html[dir="rtl"] .faq-chev{transform:translateY(-3px) rotate(-45deg)}
+.faq-item[open] .faq-chev{transform:translateY(2px) rotate(225deg)}
+html[dir="rtl"] .faq-item[open] .faq-chev{transform:translateY(2px) rotate(-225deg)}
+.faq-item p{font-size:var(--fs-card);line-height:var(--lh-card);color:var(--text-2);padding-block-end:var(--s5);max-width:62ch}
+@media (prefers-reduced-motion:reduce){.faq-chev{transition:none}}
+@media (max-width:980px){
+  .faq-grid{grid-template-columns:1fr;gap:var(--s5)}
+}
+@media (max-width:640px){
+  .faq-item summary{font-size:1.0625rem}
+}
+
+/* ---------- mobile compaction (360-640): same content, less chrome ---------- */
+@media (max-width:640px){
+  main > section:not(.hero):not(.contact){padding-block:40px}
+  /* stages: number beside the title instead of above it */
+  #how .stage{display:grid;grid-template-columns:36px 1fr;column-gap:var(--s3);padding:var(--s4)}
+  #how .stage > *{grid-column:2}
+  #how .stage-n{grid-column:1;grid-row:1 / span 3;margin:0}
+  #how .stage h3{align-self:center;min-height:36px;display:flex;align-items:center;margin-block-end:var(--s1)}
+  #how .stages{gap:var(--s3)}
+  /* projects */
+  .work{gap:var(--s3)}
+  .work article{padding:var(--s4)}
+  .work h3{margin-block:0 var(--s1)}
+  /* why: index number inline with the title */
+  .why > div{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s3);align-items:baseline}
+  .why > div > *{grid-column:2}
+  .why-n{grid-column:1;grid-row:1;margin:0}
+  .why h3{grid-row:1}
+}

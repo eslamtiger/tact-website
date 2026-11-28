@@ -4,7 +4,9 @@ import type { Locale } from '@/lib/routing';
 import { needs, servicesByNeed } from '@/lib/services';
 import { ServiceIcon } from './ServiceIcon';
 
-/** "Pick what you need": all nine services grouped by the visitor's need. */
+/** "Pick what you need": nine light cards grouped by need.
+ *  Card = icon + name + the visitor's problem + "start with this" (preselects the form) + details link.
+ *  "What you get" lives on the services page. */
 export function ServicePicker({ locale }: { locale: Locale }) {
   const t = useTranslations('pick');
   return (
@@ -17,22 +19,23 @@ export function ServicePicker({ locale }: { locale: Locale }) {
           </div>
           <div className="need-cards">
             {servicesByNeed(need.id).map((s) => (
-              <article className="pcard" key={s.id}>
+              <article className="pcard pcard-lite" id={`svc-${s.id}`} key={s.id} aria-labelledby={`svc-${s.id}-t`}>
                 <div className="pcard-top">
-                  <ServiceIcon id={s.id} />
-                  <h4>{s.title[locale]}</h4>
+                  <ServiceIcon id={s.id} tile />
+                  <h4 id={`svc-${s.id}-t`}>{s.title[locale]}</h4>
                 </div>
-                <dl>
-                  <dt>{t('problem')}</dt>
-                  <dd>{s.problem[locale]}</dd>
-                  <dt>{t('get')}</dt>
-                  <dd>{s.outcome[locale]}</dd>
-                </dl>
-                <Link className="more" href={`/${locale}/journey#p-${s.id}`}>
-                  {t('link')}
-                  <span className="arrow" aria-hidden="true" />
-                  <span className="sr-only"> — {s.title[locale]}</span>
-                </Link>
+                <p className="pcard-problem">{s.problem[locale]}</p>
+                <div className="pcard-actions">
+                  <a className="btn primary sm" href="#contact" data-service={s.id}>
+                    {t('start')}
+                    <span className="sr-only"> — {s.title[locale]}</span>
+                  </a>
+                  <Link className="more" href={`/${locale}/services#${s.id}`}>
+                    {t('more')}
+                    <span className="sr-only"> — {s.title[locale]}</span>
+                    <span className="arrow" aria-hidden="true" />
+                  </Link>
+                </div>
               </article>
             ))}
           </div>

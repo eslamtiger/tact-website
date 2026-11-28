@@ -4,11 +4,13 @@ import { setRequestLocale } from 'next-intl/server';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ServicePicker } from '@/components/ServicePicker';
+import { ServiceIndex } from '@/components/ServiceIndex';
+import { Faq } from '@/components/Faq';
 import { Stages } from '@/components/Stages';
 import { ContactSection } from '@/components/ContactSection';
 import { StickyCta } from '@/components/StickyCta';
 import { getProjects, getSettings } from '@/lib/content';
-import { needs } from '@/lib/services';
+import { services } from '@/lib/services';
 import { pageMetadata } from '@/lib/meta';
 import { notFound } from 'next/navigation';
 import { routing, type Locale } from '@/lib/routing';
@@ -39,14 +41,25 @@ const why = {
   ]
 } as const;
 
+/** Which service each current project is evidence for (by project id). Unknown ids show no link. */
+const projectService: Record<string, string> = {
+  maarej: 'products',
+  'math-quest': 'products',
+  rawnaq: 'automation',
+  'el-deeb': 'marketing'
+};
+
 function HomeView({ locale }: { locale: Locale }) {
   const t = useTranslations();
   const settings = getSettings();
   const projects = getProjects().map((p) => ({
     id: p.id,
     title: locale === 'ar' ? p.title_ar : p.title_en,
-    summary: locale === 'ar' ? p.summary_ar : p.summary_en
+    summary: locale === 'ar' ? p.summary_ar : p.summary_en,
+    service: services.find((sv) => sv.id === projectService[p.id])
   }));
+  const waDigits = (settings.whatsapp || '').replace(/\D/g, '');
+  const wa = waDigits.length >= 8 && waDigits.length <= 15 ? waDigits : '';
 
   return (
     <>
@@ -54,31 +67,25 @@ function HomeView({ locale }: { locale: Locale }) {
       <main id="main">
         <section className="hero">
           <div className="wrap hero-grid">
-            <div>
+            <div className="hero-copy">
               <p className="eyebrow">{t('hero.eyebrow')}</p>
               <h1>
                 {t('hero.titleA')} <span className="hl">{t('hero.titleB')}</span>
               </h1>
               <p className="lead">{t('hero.lead')}</p>
               <div className="actions">
-                <a className="btn primary" href="#contact">{t('hero.primary')}</a>
-                <a className="btn ghost" href="#services">{t('hero.secondary')}</a>
+                <a className="btn primary lg" href="#contact">{t('hero.primary')}</a>
+                {wa ? (
+                  <a className="btn wa lg" href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">
+                    {t('hero.wa')}
+                  </a>
+                ) : (
+                  <a className="btn ghost hero-secondary" href="#services">{t('hero.secondary')}</a>
+                )}
               </div>
-              <p className="note">{t('hero.note')}</p>
             </div>
-            <nav className="hero-needs" aria-label={t('pick.kicker')}>
-              <p className="hero-needs-k">{locale === 'ar' ? 'إنت أنهي واحد؟' : 'Which one are you?'}</p>
-              {needs.map((n, i) => (
-                <a key={n.id} href={`#need-${n.id}`}>
-                  <span className="hn-i" aria-hidden="true">{`0${i + 1}`}</span>
-                  <span>
-                    <b>{n.title[locale]}</b>
-                    <small>{n.question[locale]}</small>
-                  </span>
-                  <span className="arrow down" aria-hidden="true" />
-                </a>
-              ))}
-            </nav>
+            <ServiceIndex locale={locale} />
+            <p className="note hero-note">{t('hero.note')}</p>
           </div>
         </section>
 
@@ -86,8 +93,7 @@ function HomeView({ locale }: { locale: Locale }) {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <p className="kicker">{t('pick.kicker')}</p>
-                <h2 id="services-title">{t('pick.title')}</h2>
+                <h2 id="services-title">{t('pick.kicker')}</h2>
                 <p>{t('pick.lead')}</p>
               </div>
               <Link className="btn ghost sm" href={`/${locale}/services`}>{t('pick.all')}</Link>
@@ -96,7 +102,7 @@ function HomeView({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section id="how" aria-labelledby="how-title">
+        <section id="how" className="surface-brand" aria-labelledby="how-title">
           <div className="wrap">
             <div className="sec-head">
               <div>
@@ -110,7 +116,7 @@ function HomeView({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        <section id="work" className="band" aria-labelledby="work-title">
+        <section id="work" aria-labelledby="work-title">
           <div className="wrap">
             <div className="sec-head">
               <div>
@@ -122,16 +128,24 @@ function HomeView({ locale }: { locale: Locale }) {
             <div className="work">
               {projects.map((p) => (
                 <article key={p.id}>
-                  <span className="badge">{t('work.status')}</span>
                   <h3>{p.title}</h3>
                   <p>{p.summary}</p>
+                  <div className="work-foot">
+                    <span className="badge">{t('work.status')}</span>
+                    {p.service ? (
+                      <p className="work-svc">
+                        <span>{t('work.proves')}</span>{' '}
+                        <a href={`#svc-${p.service.id}`}>{p.service.title[locale]}</a>
+                      </p>
+                    ) : null}
+                  </div>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="why" aria-labelledby="why-title">
+        <section id="why" className="band" aria-labelledby="why-title">
           <div className="wrap">
             <div className="sec-head">
               <div>
@@ -150,6 +164,8 @@ function HomeView({ locale }: { locale: Locale }) {
             </div>
           </div>
         </section>
+
+        <Faq locale={locale} />
 
         <ContactSection locale={locale} email={settings.contact_email} />
       </main>

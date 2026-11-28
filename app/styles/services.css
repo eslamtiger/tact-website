@@ -1,1 +1,62 @@
-/* services styles — owned by W3 (v4). */
+/* services styles — owned by W3 (v4). Logical properties only. */
+
+/* targets must clear the sticky header (72px / 64px) + the sticky jump bar (~61px) */
+html:has(.jumpbar){scroll-padding-block-start:152px}
+@media (max-width:640px){html:has(.jumpbar){scroll-padding-block-start:140px}}
+
+/* ---------- short hero: the h1 is a page title, not a billboard ---------- */
+.svc-hero{padding-block:var(--s7) var(--s6)}
+.svc-hero h1{font-size:clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem);max-width:24ch;margin-block-end:var(--s4)}
+.svc-hero .eyebrow{margin-block-end:var(--s3)}
+@media (max-width:640px){.svc-hero{padding-block:var(--s5) var(--s5)}}
+
+/* ---------- sticky jump bar (the only horizontal scroller on the site) ---------- */
+.jumpbar{
+  position:sticky;inset-block-start:72px;z-index:20;
+  background:rgba(247,244,236,.97);border-block:1px solid var(--line);
+}
+@supports (backdrop-filter:blur(6px)){.jumpbar{background:rgba(247,244,236,.9);backdrop-filter:blur(6px)}}
+html.nav-open .jumpbar{z-index:1}
+.jumpbar-inner{display:flex;align-items:center;gap:var(--s3);min-width:0}
+.jumpbar-label{flex:none;font-size:var(--fs-label);font-weight:600;color:var(--teal);white-space:nowrap}
+.jumpbar-scroll{
+  flex:1;min-width:0;display:flex;gap:var(--s2);list-style:none;margin:0;
+  padding-block:var(--s2);padding-inline:0 var(--s6);
+  overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+  scrollbar-width:none;
+  /* fade on the inline-end edge, where the hidden chips are */
+  -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 48px), transparent);
+          mask-image:linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+html[dir="rtl"] .jumpbar-scroll{
+  -webkit-mask-image:linear-gradient(to left, #000 calc(100% - 48px), transparent);
+          mask-image:linear-gradient(to left, #000 calc(100% - 48px), transparent);
+}
+.jumpbar-scroll::-webkit-scrollbar{display:none}
+.jumpbar-scroll > li{flex:none;scroll-snap-align:start;display:flex}
+.jumpbar .chip{white-space:nowrap;font-size:15px}
+html[dir="rtl"] .jumpbar .chip{font-size:var(--fs-sm)}
+/* keyboard focus ring must not be clipped by the scroller */
+.jumpbar .chip:focus-visible{outline-offset:-3px}
+@media (max-width:640px){
+  .jumpbar{inset-block-start:64px}
+  .jumpbar-inner{padding-inline-end:0}
+  .jumpbar-label{font-size:13px}
+}
+@media (prefers-reduced-motion:no-preference){.jumpbar-scroll{scroll-behavior:smooth}}
+
+/* ---------- group header: need as a label, question as a modest line ---------- */
+.svc-group{padding-block:var(--s7)}
+.svc-group-head{margin-block-end:var(--s5);max-width:62ch}
+.svc-group-head h2.kicker{font-size:var(--fs-kicker);line-height:1.5;margin-block-end:var(--s2)}
+.svc-group-head p{font-size:var(--fs-card);line-height:var(--lh-card);color:var(--muted)}
+
+/* ---------- service article: the service name is the biggest thing in the group ---------- */
+
+.svc h3{font-size:clamp(1.375rem, 1.2rem + .6vw, 1.625rem);line-height:1.35}
+.svc-title{gap:var(--s3)}
+.svc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) var(--s4);margin-block-start:var(--s4)}
+@media (max-width:640px){
+  .svc-group{padding-block:var(--s6)}
+
+}
