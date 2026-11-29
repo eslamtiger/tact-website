@@ -7,6 +7,7 @@ import { ServicePicker } from '@/components/ServicePicker';
 import { ServiceIndex } from '@/components/ServiceIndex';
 import { Faq } from '@/components/Faq';
 import { ProcessFlow } from '@/components/ProcessFlow';
+import { HeroOrbit } from '@/components/HeroOrbit';
 import { ScrollFx } from '@/components/ScrollFx';
 import { ContactSection } from '@/components/ContactSection';
 import { StickyCta } from '@/components/StickyCta';
@@ -79,6 +80,7 @@ function HomeView({ locale }: { locale: Locale }) {
                 )}
               </div>
             </div>
+            <HeroOrbit locale={locale} />
             <ServiceIndex locale={locale} />
             <p className="note hero-note">{t('hero.note')}</p>
           </div>

@@ -3,7 +3,7 @@ import type { Locale } from '@/lib/routing';
 type L = Record<Locale, string>;
 /** The path from first conversation to delivery, in the visitor's order. Only facts already on the site. */
 export const flow: { n: string; title: L; text: L; out: L }[] = [
-  { n: '01', title: { ar: 'استشارة', en: 'Consultation' },
+  { n: '01', title: { ar: 'أول تقييم', en: 'First assessment' },
     text: { ar: '45 دقيقة نسمعك فيها ونبص على أرقامك وقنواتك.', en: '45 minutes: we listen and look at your numbers and channels.' },
     out: { ar: 'صورة واضحة لمشكلتك', en: 'A clear picture of your problem' } },
   { n: '02', title: { ar: 'بحث السوق', en: 'Market research' },

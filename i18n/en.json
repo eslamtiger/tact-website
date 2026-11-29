@@ -10,7 +10,7 @@
   "nav": {
     "services": "Services",
     "journey": "Your journey",
-    "work": "Current work",
+    "work": "Our clients",
     "home": "Home",
     "cta": "Book a diagnostic",
     "switch": "العربية",
@@ -49,9 +49,9 @@
     "more": "See your journey in detail"
   },
   "work": {
-    "kicker": "Current work",
-    "title": "Projects we are working on now",
-    "lead": "These are live projects, and each card shows the service we are delivering in it.",
+    "kicker": "Our clients",
+    "title": "Clients we are working with now",
+    "lead": "Each card is a client we are working with now, with the service we deliver for them.",
     "status": "In progress",
     "proves": "Service:"
   },

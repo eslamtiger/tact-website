@@ -57,12 +57,12 @@ function migrate(d: DatabaseSync) {
     const seed: [string, string, string, string, string, number][] = [
       ['maarej', 'منصة تعليمية لسنتر', 'Education platform for a learning centre',
         'منصة للسنتر التعليمي: صفحات، إدارة محتوى، وتشغيل للمدرسين. لسه شغالين عليها.',
-        'A platform for a learning centre: pages, content management and teacher operations. Still in progress.', 1],
+        'A platform for a learning centre: pages, content management and teacher operations. Still in progress.', 2],
       ['math-quest', 'Math Quest — لعبة تعليمية للرياضيات', 'Math Quest — a maths learning game',
         'لعبة تعليمية للرياضيات على المنهج المصري، بنبنيها ونختبرها عندنا. لسه شغالين عليها.',
-        'A maths learning game for the Egyptian curriculum, built and tested in-house. Still in progress.', 2],
-      ['rawnaq', 'أنظمة مبيعات ومتابعة', 'Sales and follow-up systems',
-        'أنظمة مبيعات ومتابعة للعملاء. لسه شغالين عليها.', 'Sales and customer follow-up systems. Still in progress.', 3],
+        'A maths learning game for the Egyptian curriculum, built and tested in-house. Still in progress.', 3],
+      ['rawnaq', 'رونق — جلدية وتجميل', 'Rawnaq — dermatology and cosmetics',
+        'عميل في مجال الجلدية والتجميل. شغالين معاه حاليًا.', 'A dermatology and cosmetics client. We are working with them now.', 1],
       ['el-deeb', 'تسويق لسلسلة صيدليات', 'Marketing for a pharmacy chain',
         'تسويق ومحتوى لسلسلة صيدليات. لسه شغالين عليه.', 'Marketing and content for a pharmacy chain. Still in progress.', 4]
     ];
