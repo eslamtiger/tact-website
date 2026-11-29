@@ -68,7 +68,7 @@ export default async function AdminPage({
       </header>
 
       <section className="adm-card">
-        <h2>طلبات التشخيص ({leads.length})</h2>
+        <h2>طلبات التقييم ({leads.length})</h2>
         {leads.length === 0 ? (
           <p>لسه مفيش طلبات.</p>
         ) : (

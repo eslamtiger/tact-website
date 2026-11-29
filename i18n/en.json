@@ -12,7 +12,7 @@
     "journey": "Your journey",
     "work": "Our clients",
     "home": "Home",
-    "cta": "Book a diagnostic",
+    "cta": "Book an assessment",
     "switch": "العربية",
     "switchShort": "ع",
     "whatsapp": "WhatsApp",
@@ -25,9 +25,9 @@
     "titleA": "Everything your business needs to grow,",
     "titleB": "under one roof.",
     "lead": "Marketing, paid ads, AI, management and marketing consulting, market research and automation, delivered with you.",
-    "primary": "Book a diagnostic session",
+    "primary": "Book an assessment session",
     "secondary": "Pick what you need",
-    "note": "A 45-minute diagnostic. You leave with written priorities, before any financial commitment.",
+    "note": "A 45-minute assessment. You leave with written priorities, before any financial commitment.",
     "indexTitle": "Jump to the service you need",
     "wa": "Chat on WhatsApp"
   },
@@ -64,10 +64,10 @@
     "title": "Before you send",
     "q1": "Can I take just one service?",
     "a1": "Yes. Take one service or combine several, depending on what your business needs.",
-    "q2": "What do I get from the diagnostic?",
+    "q2": "What do I get from the assessment?",
     "a2": "A 45-minute session where we listen and look at your numbers and how you work. You leave with a clear picture of the real problem and written priorities: what to fix first and what can wait. No financial commitment.",
     "q3": "How do pricing and contracts work?",
-    "a3": "After the diagnostic you get a written proposal with scope, dates and price, and no work starts until you approve it. The shape depends on the service: a monthly retainer, a staged project, or a small pilot first.",
+    "a3": "After the assessment you get a written proposal with scope, dates and price, and no work starts until you approve it. The shape depends on the service: a monthly retainer, a staged project, or a small pilot first.",
     "q4": "Who owns the accounts and the code?",
     "a4": "You do, from day one. Ad accounts, systems and code are all in your name.",
     "q5": "Do you work with companies in the Gulf?",
@@ -76,7 +76,7 @@
   "form": {
     "kicker": "Start here",
     "title": "Tell us the problem, and we will get back to you",
-    "lead": "Four fields. We reply with a time for your diagnostic and what we will look at.",
+    "lead": "Four fields. We reply with a time for your assessment and what we will look at.",
     "name": "Your name",
     "phone": "Mobile or WhatsApp number",
     "service": "What do you need?",
@@ -92,7 +92,7 @@
     "phoneHint": "Include the country code, e.g. +20 or +966",
     "nextTitle": "After you send",
     "next1": "We read your problem and call you on the number you gave.",
-    "next2": "We agree a time for the 45-minute diagnostic.",
+    "next2": "We agree a time for the 45-minute assessment.",
     "next3": "You get written priorities, then you decide.",
     "okNext": "We will contact you on the number you gave. Want to add something? Message us on WhatsApp.",
     "okWa": "Message us on WhatsApp"
@@ -127,17 +127,17 @@
   "svcPage": {
     "eyebrow": "Services",
     "title": "Nine services. You pick what you need.",
-    "lead": "Each one states your problem, what you get, and how the engagement works. Not sure where to start? The diagnostic decides.",
+    "lead": "Each one states your problem, what you get, and how the engagement works. Not sure where to start? The assessment decides.",
     "jump": "Jump to",
     "deliverables": "What you receive",
     "shape": "Engagement",
     "journey": "Your journey for this service",
     "ctaTitle": "Not sure which service to start with?",
-    "ctaLead": "Tell us the problem. The diagnostic decides.",
+    "ctaLead": "Tell us the problem. The assessment decides.",
     "start": "Start with this"
   },
   "sticky": {
-    "cta": "Book a diagnostic"
+    "cta": "Book an assessment"
   },
   "footer": {
     "tagline": "Operational growth partner for small and mid-sized companies in Egypt and the Gulf.",

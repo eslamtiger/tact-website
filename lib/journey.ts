@@ -18,7 +18,7 @@ export type Stage = {
 export const stages: Stage[] = [
   {
     n: '01',
-    title: { ar: 'تشخيص', en: 'Diagnose' },
+    title: { ar: 'تقييم', en: 'Assess' },
     get: {
       ar: 'صورة واضحة لمشكلتك الحقيقية، وأولويات مكتوبة: نبدأ بإيه ونأجل إيه.',
       en: 'A clear picture of your real problem, and written priorities: what to fix first and what can wait.'

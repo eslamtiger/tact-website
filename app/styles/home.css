@@ -162,22 +162,66 @@ html[dir="rtl"] .faq-item[open] .faq-chev{transform:translateY(2px) rotate(-225d
   html.fx .rv.in{opacity:1;transform:none}
 }
 
-/* ---------- v6 hero orbit: the ring turns, then a word appears, then it turns again ---------- */
+/* ---------- v6 hero orbit: ring spins in, turns and vanishes, then the phrase appears and fades ---------- */
 .orbit{position:relative;width:min(100%,320px);aspect-ratio:1;margin-inline:auto}
-.orbit-ring{position:absolute;inset:9%;border-radius:50%;border:1.5px dashed rgba(237,174,114,.45)}
-.orbit-spin{position:absolute;inset:0;transition:transform 1s cubic-bezier(.65,0,.25,1)}
-.orbit-node{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;display:grid;place-items:center;font:700 14px "Inter",sans-serif;color:var(--glow);background:var(--paper-2);border:2px solid rgba(237,174,114,.5);transition:transform 1s cubic-bezier(.65,0,.25,1),background .4s,color .4s,border-color .4s,box-shadow .4s}
+.orbit-spin{position:absolute;inset:0}
+.orbit-ring{position:absolute;inset:9%;border-radius:50%;border:1.5px dashed rgba(237,174,114,.5)}
+.orbit-node{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;display:grid;place-items:center;font:700 14px "Inter",sans-serif;color:var(--glow);background:var(--paper-2);border:2px solid rgba(237,174,114,.55)}
 .orbit-node.act{background:linear-gradient(135deg,#F0B97A,#D67A3F);color:#1a0f08;border-color:transparent;box-shadow:0 0 0 8px rgba(237,174,114,.18),0 10px 26px -8px rgba(214,122,63,.7)}
-.orbit-center{position:absolute;inset:26%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;padding:var(--s2);opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
-.orbit-center.show{opacity:1;transform:none}
-.orbit-center b{font-size:1.2rem;line-height:1.3;color:var(--ink)}
-.orbit-center small{font-size:13px;line-height:1.4;color:var(--on-brand-2)}
-@media (prefers-reduced-motion:reduce){.orbit-spin,.orbit-node{transition:none}.orbit-center{opacity:1;transform:none}}
-@media (max-width:640px){.orbit{width:min(100%,290px)}}
-
-/* ---------- v6 service chips appear one after another ---------- */
+.orbit-word{position:absolute;inset:12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;opacity:0}
+.orbit-word.still{opacity:1}
+.orbit-num{font:700 14px "Inter",sans-serif;color:var(--gold);letter-spacing:.12em}
+.orbit-word b{font-size:1.9rem;line-height:1.25;background:linear-gradient(100deg,#F6C98E,#E08A4E);-webkit-background-clip:text;background-clip:text;color:transparent}
+.orbit-word small{font-size:14px;line-height:1.5;color:var(--on-brand-2);max-width:14em}
 @media (prefers-reduced-motion:no-preference){
-  html.fx .svc-index .chip{opacity:0;transform:translateY(12px) scale(.96)}
-  html.fx .svc-index.on .chip{opacity:1;transform:none;transition:opacity .5s calc(var(--i) * .13s),transform .5s calc(var(--i) * .13s),background .2s,border-color .2s}
-  html.fx .svc-index.rv{opacity:1;transform:none}
+  .orbit-spin{animation:orbit-ring 2.3s cubic-bezier(.45,0,.25,1) both}
+  .orbit-word{animation:orbit-word 1.9s 2.3s ease-in-out both}
+  @keyframes orbit-ring{
+    0%{opacity:0;transform:rotate(-200deg) scale(.35)}
+    30%{opacity:1;transform:rotate(0) scale(1)}
+    58%{opacity:1;transform:rotate(0) scale(1)}
+    100%{opacity:0;transform:rotate(220deg) scale(.3)}
+  }
+  @keyframes orbit-word{
+    0%{opacity:0;transform:translateY(14px) scale(.94)}
+    22%{opacity:1;transform:none}
+    78%{opacity:1;transform:none}
+    100%{opacity:0;transform:translateY(-10px) scale(1.04)}
+  }
+}
+@media (max-width:640px){.orbit{width:min(100%,290px)}.orbit-word b{font-size:1.7rem}}
+
+/* ---------- v6 service tiles: designed list, each tile appears on its own ---------- */
+.hero .svc-index{display:none}
+.svx{grid-area:index;margin-block-start:var(--s6)}
+.svx-title{font-size:var(--fs-h2);line-height:1.3;margin:0 0 var(--s5)}
+.svx-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s5)}
+.svx-col{display:grid;gap:var(--s3);align-content:start;padding:var(--s4);border-radius:var(--r);border:1px solid var(--line);background:linear-gradient(180deg,rgba(237,174,114,.07),transparent 40%),var(--paper-2)}
+.svx-need{margin:0;font-weight:700;font-size:var(--fs-sm);color:var(--glow);padding-block-end:var(--s3);border-block-end:1px solid var(--line)}
+.svx-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.stile{position:relative;display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:var(--s3);min-height:76px;padding:var(--s3) var(--s4);border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;overflow:hidden;transition:border-color .25s,transform .25s,box-shadow .25s}
+.stile::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:3px;background:linear-gradient(var(--gold),#D67A3F)}
+.stile:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(237,174,114,.5)}
+.stile-n{font:700 12px "Inter",sans-serif;color:var(--gold);letter-spacing:.06em;direction:ltr;opacity:.9}
+.stile .icon-tile{width:42px;height:42px;border-radius:12px}
+.stile-body{display:grid;gap:2px;min-width:0}
+.stile-body b{font-size:1.02rem;line-height:1.35}
+.stile-body small{font-size:var(--fs-xs);line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stile-go{color:var(--gold);font-size:1.1rem;transition:transform .25s}
+.stile:hover .stile-go{transform:translateX(-4px)}
+html[dir="ltr"] .stile:hover .stile-go{transform:translateX(4px)}
+@media (max-width:980px){.svx-cols{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .svx{margin-block-start:var(--s4)}
+  .stile{grid-template-columns:auto 1fr auto;padding:var(--s3)}
+  .stile-n{display:none}
+  .stile-body small{-webkit-line-clamp:2}
+}
+@media (prefers-reduced-motion:no-preference){
+  html.fx .svx .stile{opacity:0;transform:translateY(22px) scale(.97)}
+  html.fx .svx .stile.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .25s}
+  html.fx .svx .stile.in::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(237,174,114,.22),transparent 70%);transform:translateX(-120%);animation:stile-sweep 1.1s .1s ease-out 1 forwards;pointer-events:none}
+  html[dir="rtl"].fx .svx .stile.in::after{transform:translateX(120%);animation-name:stile-sweep-rtl}
+  @keyframes stile-sweep{to{transform:translateX(120%)}}
+  @keyframes stile-sweep-rtl{to{transform:translateX(-120%)}}
 }

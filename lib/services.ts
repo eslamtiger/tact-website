@@ -140,12 +140,12 @@ export const services: Service[] = [
       en: 'A clear structure, KPIs you actually track, and written procedures that let work run without you.'
     },
     deliverables: {
-      ar: ['تشخيص تشغيلي 10–15 يوم', 'هيكل وأدوار ومؤشرات', 'إجراءات تشغيل (SOP)', 'خطة 90 يوم قابلة للقياس'],
-      en: ['10–15 day operational diagnostic', 'Structure, roles and KPIs', 'Standard operating procedures', 'Measurable 90-day plan']
+      ar: ['تقييم تشغيلي 10–15 يوم', 'هيكل وأدوار ومؤشرات', 'إجراءات تشغيل (SOP)', 'خطة 90 يوم قابلة للقياس'],
+      en: ['10–15 day operational assessment', 'Structure, roles and KPIs', 'Standard operating procedures', 'Measurable 90-day plan']
     },
     shape: {
-      ar: 'جلسة تشخيص أولى، وبعدها تشخيص إداري متعمق أو مشروع أو اشتراك شهري',
-      en: 'A first diagnostic session, then an in-depth management diagnostic, a project or a retainer'
+      ar: 'جلسة تقييم أولى، وبعدها تقييم إداري متعمق أو مشروع أو اشتراك شهري',
+      en: 'A first assessment session, then an in-depth management assessment, a project or a retainer'
     },
     problems: {
       ar: ['مفيش حد غيرك يعرف الأرقام الحقيقية.', 'نفس المشكلة بتتكرر كل شهر.', 'التعيين بيزوّد التكلفة مش الإنتاج.'],

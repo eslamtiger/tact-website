@@ -16,9 +16,17 @@ export function ScrollFx() {
       el.style.transitionDelay = `${Math.min(idx, 8) * 110}ms`;
       io.observe(el);
     });
-    const idx = document.querySelector('.svc-index');
-    if (idx) io.observe(idx);
-    return () => { io.disconnect(); document.documentElement.classList.remove('fx'); };
+    // service tiles: each one appears as it comes into view, tiles revealed together are staggered
+    const tio = new IntersectionObserver((es) => {
+      es.filter((e) => e.isIntersecting).forEach((e, i) => {
+        const el = e.target as HTMLElement;
+        el.style.transitionDelay = `${i * 170}ms`;
+        el.classList.add('in');
+        tio.unobserve(el);
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll<HTMLElement>('.svx .stile').forEach((el) => tio.observe(el));
+    return () => { io.disconnect(); tio.disconnect(); document.documentElement.classList.remove('fx'); };
   }, []);
   return null;
 }
