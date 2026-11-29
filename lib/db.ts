@@ -55,15 +55,15 @@ function migrate(d: DatabaseSync) {
       'INSERT INTO projects (id, title_ar, title_en, summary_ar, summary_en, status, visible, sort) VALUES (?,?,?,?,?,?,?,?)'
     );
     const seed: [string, string, string, string, string, number][] = [
-      ['maarej', 'معارج — منصة تعليمية', 'Maarej — education platform',
+      ['maarej', 'منصة تعليمية لسنتر', 'Education platform for a learning centre',
         'منصة للسنتر التعليمي: صفحات، إدارة محتوى، وتشغيل للمدرسين. لسه شغالين عليها.',
         'A platform for a learning centre: pages, content management and teacher operations. Still in progress.', 1],
       ['math-quest', 'Math Quest — لعبة تعليمية للرياضيات', 'Math Quest — a maths learning game',
         'لعبة تعليمية للرياضيات على المنهج المصري، بنبنيها ونختبرها عندنا. لسه شغالين عليها.',
         'A maths learning game for the Egyptian curriculum, built and tested in-house. Still in progress.', 2],
-      ['rawnaq', 'رونق — أنظمة مبيعات', 'Rawnaq — sales systems',
+      ['rawnaq', 'أنظمة مبيعات ومتابعة', 'Sales and follow-up systems',
         'أنظمة مبيعات ومتابعة للعملاء. لسه شغالين عليها.', 'Sales and customer follow-up systems. Still in progress.', 3],
-      ['el-deeb', 'صيدليات الديب — تسويق', 'El-Deeb Pharmacies — marketing',
+      ['el-deeb', 'تسويق لسلسلة صيدليات', 'Marketing for a pharmacy chain',
         'تسويق ومحتوى لسلسلة صيدليات. لسه شغالين عليه.', 'Marketing and content for a pharmacy chain. Still in progress.', 4]
     ];
     for (const [id, ta, te, sa, se, sort] of seed) ins.run(id, ta, te, sa, se, 'in-progress', 1, sort);

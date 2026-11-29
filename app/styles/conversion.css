@@ -10,10 +10,10 @@
 }
 .field textarea:focus{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--teal)}
 /* placeholder: #6A6459 on --paper = 5.4:1 (the old #7A7366 was 4.27:1) */
-.field :is(input,textarea)::placeholder{color:#6A6459;opacity:1}
-.field [aria-invalid="true"]{border-color:#A8261C;border-width:2px}
+.field :is(input,textarea)::placeholder{color:#8C9893;opacity:1}
+.field [aria-invalid="true"]{border-color:#FF8F80;border-width:2px}
 .field-hint{font-size:var(--fs-xs);color:var(--muted);line-height:1.6}
-.field-err{font-size:var(--fs-sm);font-weight:600;color:#A8261C;line-height:1.5}
+.field-err{font-size:var(--fs-sm);font-weight:600;color:#FF8F80;line-height:1.5}
 .lead-need{font-size:var(--fs-sm);color:var(--teal);background:var(--teal-soft);border-radius:var(--r-sm);padding:var(--s2) var(--s3);width:fit-content;max-width:100%}
 .lead-need b{font-weight:700}
 .lead-form .btn.primary{min-height:52px}
@@ -34,7 +34,7 @@
 .lead-ok-head{display:flex;gap:var(--s4);align-items:center;font-weight:600;font-size:var(--fs-lead)}
 .lead-ok-next > h3{font-size:var(--fs-h3);margin-block-end:var(--s4);color:var(--ink)}
 /* the dark-section step-list colours in site.css must not apply on the white success card */
-.contact .lead-ok .step-list > li::before{background:var(--teal);color:#fff}
+.contact .lead-ok .step-list > li::before{background:var(--teal-bg);color:#fff}
 .contact .lead-ok .step-list p{color:var(--text-2)}
 .lead-ok-wa{display:grid;gap:var(--s3);justify-items:start;border-block-start:1px solid var(--line);padding-block-start:var(--s5)}
 .lead-ok-wa p{font-size:var(--fs-sm);color:var(--text-2)}

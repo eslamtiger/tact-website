@@ -6,7 +6,8 @@ import { Footer } from '@/components/Footer';
 import { ServicePicker } from '@/components/ServicePicker';
 import { ServiceIndex } from '@/components/ServiceIndex';
 import { Faq } from '@/components/Faq';
-import { Stages } from '@/components/Stages';
+import { ProcessFlow } from '@/components/ProcessFlow';
+import { ScrollFx } from '@/components/ScrollFx';
 import { ContactSection } from '@/components/ContactSection';
 import { StickyCta } from '@/components/StickyCta';
 import { getProjects, getSettings } from '@/lib/content';
@@ -58,6 +59,7 @@ function HomeView({ locale }: { locale: Locale }) {
     <>
       <Header locale={locale} current="home" />
       <main id="main">
+        <ScrollFx />
         <section className="hero">
           <div className="wrap hero-grid">
             <div className="hero-copy">
@@ -111,7 +113,7 @@ function HomeView({ locale }: { locale: Locale }) {
               </div>
               <Link className="btn ghost sm" href={`/${locale}/journey`}>{t('method.more')}</Link>
             </div>
-            <Stages locale={locale} />
+            <ProcessFlow locale={locale} />
           </div>
         </section>
 
