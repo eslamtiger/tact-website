@@ -4,7 +4,7 @@ import { flow } from '@/lib/flow';
 import type { Locale } from '@/lib/routing';
 
 const N = flow.length;
-const CYCLE = 4300; // ms per stage: ring turns and vanishes, then the phrase appears and fades
+const CYCLE = 6600; // ms per stage: ring turns and vanishes, then the phrase appears and fades
 
 /** For each stage: the ring of five nodes spins in, turns and disappears, then that stage's phrase appears and fades. */
 export function HeroOrbit({ locale }: { locale: Locale }) {

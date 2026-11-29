@@ -175,7 +175,7 @@ html[dir="rtl"] .faq-item[open] .faq-chev{transform:translateY(2px) rotate(-225d
 .orbit-word small{font-size:14px;line-height:1.5;color:var(--on-brand-2);max-width:14em}
 @media (prefers-reduced-motion:no-preference){
   .orbit-spin{animation:orbit-ring 2.3s cubic-bezier(.45,0,.25,1) both}
-  .orbit-word{animation:orbit-word 1.9s 2.3s ease-in-out both}
+  .orbit-word{animation:orbit-word 4.1s 2.3s ease-in-out both}
   @keyframes orbit-ring{
     0%{opacity:0;transform:rotate(-200deg) scale(.35)}
     30%{opacity:1;transform:rotate(0) scale(1)}
@@ -184,8 +184,8 @@ html[dir="rtl"] .faq-item[open] .faq-chev{transform:translateY(2px) rotate(-225d
   }
   @keyframes orbit-word{
     0%{opacity:0;transform:translateY(14px) scale(.94)}
-    22%{opacity:1;transform:none}
-    78%{opacity:1;transform:none}
+    12%{opacity:1;transform:none}
+    88%{opacity:1;transform:none}
     100%{opacity:0;transform:translateY(-10px) scale(1.04)}
   }
 }
