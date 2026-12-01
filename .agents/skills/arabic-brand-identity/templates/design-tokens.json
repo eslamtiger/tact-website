@@ -1,0 +1,15 @@
+{
+  "color": {
+    "brand": { "primary": "#0F5F5C", "secondary": "#D7A84F" },
+    "neutral": { "0": "#FFFFFF", "900": "#111827" },
+    "semantic": { "success": "#16803C", "warning": "#B7791F", "error": "#C53030" }
+  },
+  "typography": {
+    "arabic": { "family": "Requires verified font selection", "lineHeight": 1.7 },
+    "latin": { "family": "Requires pairing decision", "lineHeight": 1.5 },
+    "numeric": { "style": "Decide Arabic-Indic or Latin per market" }
+  },
+  "spacing": { "inlineStart": "var(--space-4)", "inlineEnd": "var(--space-4)" },
+  "radius": { "sm": "6px", "md": "12px", "lg": "20px" },
+  "motion": { "durationFast": "120ms", "durationBase": "200ms" }
+}

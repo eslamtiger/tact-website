@@ -1,0 +1,3 @@
+# Licensing evidence (human review recommended)
+
+Pinned upstream commit: `344c27299269165c2c7d8cee91cfc0fde83da2a3`. Its root `package.json` declares `"license": "MIT"`; the root `PUBLIC-SAFETY.md` explicitly acknowledges the repository has no separate license file. Its `NOTICE` attributes two embedded *other modules* to Creative Commons Attribution 4.0. This skill's four upstream files (SKILL.md, agents/openai.yaml, two logo SVGs) have no standalone license declaration. The SVG artwork is excluded here, leaving the skill text and original NOTICE. Source author/license coverage should be confirmed before external redistribution; do not assert a standalone LICENSE file exists.
